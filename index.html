@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PMCraft — PM Interview Communication Trainer</title>
+<style>
+:root {
+  --bg:#0c0e16; --surface:#151823; --surface2:#1e2233; --surface3:#272c3f;
+  --accent:#7c6fff; --accent-g:rgba(124,111,255,0.15);
+  --green:#34d399; --red:#f87171; --yellow:#fbbf24; --orange:#fb923c;
+  --cyan:#22d3ee; --pink:#f472b6;
+  --text:#e8e6ef; --dim:#8b8a97; --border:#2a2e42;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+
+/* ── TOP BAR ── */
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;backdrop-filter:blur(16px)}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.logo{font-size:1.05rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.streak-badge{display:flex;align-items:center;gap:5px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.2);padding:3px 12px;border-radius:20px;font-weight:700;font-size:.82rem;color:var(--yellow)}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.lvl-badge{background:var(--accent);color:#fff;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
+.xp-mini{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--dim)}
+.xp-bar-mini{width:90px;height:5px;background:var(--surface3);border-radius:3px;overflow:hidden}
+.xp-fill-mini{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));border-radius:3px;transition:width .5s}
+
+/* ── NAV ── */
+.nav{display:flex;gap:2px;padding:6px 20px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+.nav button{padding:9px 16px;border:none;background:none;color:var(--dim);font-weight:600;font-size:.84rem;cursor:pointer;border-radius:8px;transition:.2s;white-space:nowrap;font-family:inherit}
+.nav button:hover{background:var(--surface2);color:var(--text)}
+.nav button.on{background:var(--accent);color:#fff}
+.nav .sep{width:1px;background:var(--border);margin:4px 6px;flex-shrink:0}
+
+/* ── PAGES ── */
+.pg{display:none;max-width:960px;margin:0 auto;padding:32px 20px 80px}
+.pg.on{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px;transition:border-color .3s}
+.card:hover{border-color:rgba(124,111,255,.25)}
+.card h3{font-size:1.15rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+.card h3 .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+
+/* ── FRAMEWORK BOX ── */
+.fbox{background:var(--surface2);border-radius:10px;padding:20px;margin:12px 0;border-left:4px solid var(--accent)}
+.fbox.g{border-left-color:var(--green)}.fbox.r{border-left-color:var(--red)}.fbox.y{border-left-color:var(--yellow)}.fbox.c{border-left-color:var(--cyan)}
+.fbox h4{font-size:.95rem;font-weight:700;margin-bottom:8px;color:var(--accent)}
+.fbox.g h4{color:var(--green)}.fbox.r h4{color:var(--red)}.fbox.y h4{color:var(--yellow)}.fbox.c h4{color:var(--cyan)}
+
+/* ── STEPS ── */
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:12px 12px 12px 50px;position:relative;margin-bottom:6px;background:var(--surface2);border-radius:9px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.slbl{font-weight:700;color:var(--accent)}
+
+/* ── PHRASE BANK ── */
+.pbank{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.ph{background:rgba(124,111,255,.1);border:1px solid rgba(124,111,255,.18);padding:5px 12px;border-radius:7px;font-size:.86rem;cursor:pointer;transition:.2s;user-select:none}
+.ph:hover{background:rgba(124,111,255,.2);transform:translateY(-1px)}
+.ph.g{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.18)}
+.ph.r{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.18)}
+.ph.y{background:rgba(251,191,36,.1);border-color:rgba(251,191,36,.18)}
+.ph.copied{background:var(--green)!important;color:#000!important;border-color:var(--green)!important}
+
+/* ── ACCORDION ── */
+.acc{border:1px solid var(--border);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.acc-h{padding:14px 20px;background:var(--surface);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:.92rem;transition:.2s}
+.acc-h:hover{background:var(--surface2)}
+.acc-arr{transition:transform .3s;font-size:.75rem;color:var(--dim)}
+.acc.open .acc-arr{transform:rotate(180deg)}
+.acc-b{max-height:0;overflow:hidden;transition:max-height .4s ease;background:var(--surface2)}
+.acc.open .acc-b{max-height:3000px}
+.acc-c{padding:18px 20px}
+
+/* ── TABLE ── */
+.ctable{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;font-size:.88rem}
+.ctable th{background:var(--surface2);padding:10px 14px;text-align:left;font-weight:700;border-bottom:2px solid var(--border)}
+.ctable td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.ctable tr:last-child td{border-bottom:none}
+.bad{color:var(--red)}.good{color:var(--green)}
+
+/* ── SCOREBAR ── */
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 28px;margin:14px 0}
+.srow{display:flex;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.srow .lbl{flex:1;font-weight:600}.srow .barbg{flex:2;height:7px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.srow .barfill{height:100%;border-radius:4px;transition:width .6s}
+.srow .val{width:36px;text-align:right;font-weight:700;font-size:.85rem}
+
+/* ── CHECKLIST ── */
+.clist{list-style:none}
+.clist li{padding:9px 0;display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+.clist li:last-child{border-bottom:none}
+.cbox{width:20px;height:20px;border-radius:5px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;margin-top:2px}
+.clist li.ck .cbox{background:var(--green);border-color:var(--green)}
+.clist li.ck .cbox::after{content:'✓';color:#000;font-weight:700;font-size:.75rem}
+.clist li.ck span{text-decoration:line-through;color:var(--dim)}
+
+/* ── TAGS / NOTES ── */
+.tag{display:inline-block;padding:2px 9px;border-radius:5px;font-size:.74rem;font-weight:700;margin-right:4px}
+.tag-p{background:rgba(124,111,255,.13);color:var(--accent)}.tag-g{background:rgba(52,211,153,.13);color:var(--green)}
+.tag-r{background:rgba(248,113,113,.13);color:var(--red)}.tag-y{background:rgba(251,191,36,.13);color:var(--yellow)}
+.note{background:rgba(251,191,36,.07);border-left:3px solid var(--yellow);padding:14px 18px;border-radius:0 9px 9px 0;margin:14px 0;font-size:.88rem;color:var(--dim)}
+.note strong{color:var(--yellow)}
+.divider{border:none;border-top:1px solid var(--border);margin:28px 0}
+
+/* ── DASHBOARD GRID ── */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px;margin-bottom:28px}
+.dstat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.dstat .v{font-size:2rem;font-weight:800;line-height:1;margin-bottom:3px}
+.dstat .l{font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+
+/* ── RADAR ── */
+.radar-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+.radar-wrap h3{margin-bottom:14px;font-size:1.05rem}
+
+/* ── QUESTS ── */
+.qcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:12px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:.25s}
+.qcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.qcard.done{opacity:.45;pointer-events:none}
+.qic{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+.qinfo{flex:1}.qinfo h4{font-size:.92rem;margin-bottom:1px}.qinfo p{color:var(--dim);font-size:.82rem}
+.qxp{background:var(--accent-g);border:1px solid rgba(124,111,255,.2);padding:3px 12px;border-radius:18px;font-size:.78rem;font-weight:700;color:var(--accent);white-space:nowrap}
+.qchk{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.qcard.done .qchk{background:var(--green);border-color:var(--green)}
+.qcard.done .qchk::after{content:'✓';color:#000;font-weight:700;font-size:.7rem}
+
+/* ── DRILL / EXERCISE ── */
+.expanel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
+.expanel h3{margin-bottom:3px}.expanel .sub{color:var(--dim);font-size:.88rem;margin-bottom:16px}
+.drillq{font-size:1.1rem;font-weight:700;margin-bottom:18px;line-height:1.45}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.optb{padding:12px 16px;background:var(--surface2);border:2px solid var(--border);border-radius:10px;color:var(--text);font-size:.88rem;cursor:pointer;transition:.2s;text-align:left;font-family:inherit}
+.optb:hover{border-color:var(--accent);background:var(--surface3)}
+.optb.ok{border-color:var(--green);background:rgba(52,211,153,.1);color:var(--green)}
+.optb.no{border-color:var(--red);background:rgba(248,113,113,.1);color:var(--red)}
+.optb.dis{pointer-events:none}
+.fb{padding:14px 18px;border-radius:10px;margin-top:14px;display:none;font-size:.88rem}
+.fb.ok{display:block;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.18);color:var(--green)}
+.fb.no{display:block;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.18);color:var(--red)}
+
+/* Timer */
+.etime{font-size:2.6rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--accent);margin:10px 0}
+.etime.w{color:var(--yellow)}.etime.d{color:var(--red)}
+.etbar{height:5px;background:var(--surface3);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.etfill{height:100%;border-radius:3px;background:var(--accent);transition:width 1s linear,background .3s}
+.etfill.w{background:var(--yellow)}.etfill.d{background:var(--red)}
+.hint{background:rgba(251,191,36,.07);border-left:3px solid var(--yellow);padding:10px 14px;border-radius:0 9px 9px 0;font-size:.85rem;color:var(--dim);margin:10px 0}
+
+/* Rate */
+.rrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}.rrow:last-child{border-bottom:none}
+.rrow .rl{flex:1;font-weight:600;font-size:.88rem}
+.rrow .rs{display:flex;gap:3px}
+.rstar{width:30px;height:30px;border-radius:7px;border:2px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--dim);transition:.2s}
+.rstar.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Modals */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.modal-in{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:36px;max-width:420px;width:100%;text-align:center;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-in .big{font-size:3rem;margin-bottom:10px}
+.modal-in h2{font-size:1.3rem;margin-bottom:6px}
+.lvup{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:300;background:rgba(0,0,0,.8);pointer-events:none}
+.lvup.on{display:flex;pointer-events:auto;animation:fadeUp .3s}
+.lvup-in{text-align:center;animation:pop .5s ease}
+.lvup-in .big{font-size:4rem;margin-bottom:6px}
+.lvup-in h2{font-size:1.8rem;background:linear-gradient(135deg,var(--yellow),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lvup-in p{color:var(--dim);margin-top:6px}
+
+/* History */
+.hrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);font-size:.86rem}
+.hdate{color:var(--dim);width:70px;flex-shrink:0}
+.htype{padding:2px 9px;border-radius:5px;font-size:.74rem;font-weight:700;text-transform:uppercase}
+
+/* Buttons */
+.btn{padding:10px 24px;border-radius:10px;border:none;font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.btn-a{background:var(--accent);color:#fff}.btn-a:hover{background:#6b5ce0;transform:translateY(-1px)}
+.btn-g{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.btn-g:hover{background:var(--surface3)}
+.btn-gr{background:var(--green);color:#000}.btn-gr:hover{background:#2cc48c}
+.btn-s{padding:7px 16px;font-size:.82rem}
+.bgrp{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.5;resize:vertical;margin:9px 0}textarea:focus{outline:none;border-color:var(--accent)}
+.stitle{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+
+/* ── LANDING ── */
+.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;background:linear-gradient(160deg,#12082e 0%,#0c0e16 40%,#081a2d 100%);position:relative;overflow:hidden}
+.landing::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(124,111,255,.1) 0%,transparent 70%);top:-250px;right:-150px}
+.landing::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(52,211,153,.06) 0%,transparent 70%);bottom:-150px;left:-100px}
+.landing .brand{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.15;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#c9c4ff 40%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.landing .sub{font-size:1.15rem;color:var(--dim);max-width:560px;margin-bottom:36px;position:relative;z-index:1}
+.landing .tagline{display:inline-block;padding:6px 18px;border-radius:20px;background:rgba(124,111,255,.12);color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;border:1px solid rgba(124,111,255,.2);position:relative;z-index:1}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:700px;margin:0 auto 40px;position:relative;z-index:1}
+.feat-card{background:rgba(21,24,35,.7);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;backdrop-filter:blur(8px)}
+.feat-card .fi{font-size:1.8rem;margin-bottom:8px}
+.feat-card h4{font-size:.92rem;margin-bottom:4px}
+.feat-card p{font-size:.78rem;color:var(--dim)}
+.cta-btn{padding:14px 40px;border-radius:14px;border:none;font-size:1.05rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),#22d3ee);color:#fff;transition:all .3s;position:relative;z-index:1;box-shadow:0 4px 24px rgba(124,111,255,.3)}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,111,255,.4)}
+.hidden{display:none!important}
+
+/* ── STREAK CALENDAR ── */
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal-cell{aspect-ratio:1;border-radius:4px;background:var(--surface2);position:relative}
+.cal-cell.active{background:rgba(124,111,255,.3)}
+.cal-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-cell.l1{background:rgba(124,111,255,.2)}.cal-cell.l2{background:rgba(124,111,255,.35)}
+.cal-cell.l3{background:rgba(124,111,255,.55)}.cal-cell.l4{background:var(--accent)}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-days span{text-align:center;font-size:.65rem;color:var(--dim);font-weight:600}
+
+/* ── DIFFICULTY TOGGLE ── */
+.diff-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:9px;padding:3px;margin-bottom:16px;width:fit-content}
+.diff-btn{padding:6px 16px;border:none;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;background:transparent;color:var(--dim);font-family:inherit}
+.diff-btn.on{background:var(--accent);color:#fff}
+.diff-btn.locked{opacity:.4;cursor:not-allowed}
+
+/* ── EXPORT ── */
+.export-card{background:linear-gradient(135deg,rgba(124,111,255,.08),rgba(52,211,153,.04));border:1px solid rgba(124,111,255,.15);border-radius:14px;padding:22px;margin-bottom:20px;text-align:center}
+
+@media(max-width:640px){.opts,.card-grid{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr 1fr}.topbar{padding:8px 14px}.pg{padding:20px 14px 60px}.feat-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="logo">PM Masterclass</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav" id="mainNav">
+  <button class="on" data-p="foundations">Foundations</button>
+  <button data-p="product">Product Sense</button>
+  <button data-p="strategy">Strategy</button>
+  <button data-p="behavioral">Behavioral</button>
+  <button data-p="pacing">Pacing</button>
+  <button data-p="companies">Companies</button>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg on" id="pg-foundations" style="">
+  <div class="stitle">Module 1 — Communication Foundations</div>
+  <p style="color:var(--dim);margin-bottom:28px">The three pillars every strong PM communicator masters: Structure, Word Choice, and Pacing.</p>
+
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(248,113,113,.12)">🎯</span>Diagnosing Your Communication Gaps</h3>
+    <div class="card-grid">
+      <div class="fbox r"><h4>"I can't find the right words"</h4><p>You know what you want to say but fumble the phrasing. This leads to vague, meandering answers.</p><p style="margin-top:6px"><strong style="color:var(--text)">Fix:</strong> Pre-loaded phrase banks in the Learn modules give you ready-made building blocks.</p></div>
+      <div class="fbox y"><h4>"I struggle to structure my thoughts"</h4><p>Your ideas come out in random order. You jump between points or lose your logic mid-answer.</p><p style="margin-top:6px"><strong style="color:var(--text)">Fix:</strong> Battle-tested frameworks (SCOPE, BUILD, DRIVE, PULSE, STAR+) give you a skeleton before you speak.</p></div>
+      <div class="fbox"><h4>"My pacing is off"</h4><p>You either rush through in 45 seconds or ramble for 8 minutes.</p><p style="margin-top:6px"><strong style="color:var(--text)">Fix:</strong> Timed drills and pacing blueprints in the Pacing module train your internal clock.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">💡</span>The Golden Rule: Think → Structure → Speak</h3>
+    <ol class="steps">
+      <li><span class="slbl">PAUSE</span> — Take 15-30 seconds of silence. Say: <em>"Great question — let me think about that for a moment."</em></li>
+      <li><span class="slbl">FRAME</span> — Announce your structure. Say: <em>"I'll approach this in three parts..."</em></li>
+      <li><span class="slbl">DELIVER</span> — Walk through each part. Signpost: <em>"Moving to my second point..."</em></li>
+      <li><span class="slbl">LAND</span> — End crisp. Say: <em>"So to recap, my recommendation is X because Y."</em></li>
+    </ol>
+    <div class="note"><strong>Key insight:</strong> Interviewers score structured mediocre ideas higher than unstructured brilliant ideas. Structure IS the signal.</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(248,113,113,.12)">⚡</span>Words & Patterns to Eliminate</h3>
+    <table class="ctable">
+      <thead><tr><th>Weak Pattern</th><th>Why It Hurts</th><th>Replacement</th></tr></thead>
+      <tbody>
+        <tr><td class="bad">"I think maybe we could sort of..."</td><td>Hedging kills confidence</td><td class="good">"My recommendation is..."</td></tr>
+        <tr><td class="bad">"That's a good question"</td><td>Filler, buys no real time</td><td class="good">"Let me think through that" (+ pause)</td></tr>
+        <tr><td class="bad">"Basically..." / "Obviously..."</td><td>Dismissive of complexity</td><td class="good">Just drop the word entirely</td></tr>
+        <tr><td class="bad">"We could do A or B or C or D..."</td><td>List-dumping without judgment</td><td class="good">"I see three options. I'd recommend A because..."</td></tr>
+        <tr><td class="bad">"Does that make sense?"</td><td>Signals self-doubt</td><td class="good">"I'm happy to go deeper on any part of that."</td></tr>
+        <tr><td class="bad">"I would just..."</td><td>Minimizes your ideas</td><td class="good">"I would..." (drop "just")</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">🗣️</span>Confidence Phrases — Starter Kit</h3>
+    <p style="color:var(--dim);margin-bottom:6px">Click any phrase to copy it.</p>
+    <p style="margin-top:14px;font-weight:700">Opening / Buying Time:</p>
+    <div class="pbank"><span class="ph">"Let me structure my thinking here."</span><span class="ph">"I want to be deliberate about this — give me a moment."</span><span class="ph">"There are a few angles to consider. Let me walk through them."</span></div>
+    <p style="margin-top:14px;font-weight:700">Signposting:</p>
+    <div class="pbank"><span class="ph g">"I'll break this into three parts."</span><span class="ph g">"First... Second... Finally..."</span><span class="ph g">"Now pivoting to the second dimension..."</span><span class="ph g">"Before I move on — any questions on this part?"</span></div>
+    <p style="margin-top:14px;font-weight:700">Showing Judgment:</p>
+    <div class="pbank"><span class="ph y">"The trade-off here is..."</span><span class="ph y">"My conviction is highest on..."</span><span class="ph y">"Given the constraints, I'd prioritize X over Y because..."</span><span class="ph y">"The risk I'd be most concerned about is..."</span></div>
+    <p style="margin-top:14px;font-weight:700">Closing Strong:</p>
+    <div class="pbank"><span class="ph r">"To summarize my recommendation..."</span><span class="ph r">"The key insight driving my thinking is..."</span><span class="ph r">"If I had to bet, I'd go with X, and here's why."</span></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-product">
+  <div class="stitle">Module 2 — Product Sense & Design</div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">🔷</span>The SCOPE Framework (Product Improvement)</h3>
+    <p style="color:var(--dim);margin-bottom:14px">For "How would you improve [product]?" — Target: 8-10 min.</p>
+    <ol class="steps">
+      <li><span class="slbl">Situation</span> — Clarify the product and context. <span class="tag tag-y">~30s</span></li>
+      <li><span class="slbl">Customers</span> — 2-3 user segments, pick one to focus. <span class="tag tag-y">~1m</span></li>
+      <li><span class="slbl">Opportunities</span> — 3 pain points, then prioritize. <span class="tag tag-y">~2m</span></li>
+      <li><span class="slbl">Proposals</span> — 2-3 solutions, recommend one. <span class="tag tag-y">~3m</span></li>
+      <li><span class="slbl">Evaluate</span> — Success metrics and trade-offs. <span class="tag tag-y">~1.5m</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">🔷</span>The BUILD Framework (Design from Scratch)</h3>
+    <ol class="steps">
+      <li><span class="slbl">Background</span> — Clarify mission, constraints, and company context.</li>
+      <li><span class="slbl">Users</span> — Define target users with specific personas. Pick one.</li>
+      <li><span class="slbl">Insights</span> — Map their journey and find the core unmet need.</li>
+      <li><span class="slbl">Layout</span> — 2-3 key features. Walk through a user flow.</li>
+      <li><span class="slbl">Define Success</span> — North-star metric and guardrails.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(251,191,36,.12)">📝</span>Product Sense Phrase Bank</h3>
+    <p style="margin-top:8px;font-weight:700">Clarifying:</p>
+    <div class="pbank"><span class="ph">"Before diving in, I'd like to ask a few scoping questions."</span><span class="ph">"What's the primary business objective — growth, retention, or monetization?"</span></div>
+    <p style="margin-top:14px;font-weight:700">Narrowing Focus:</p>
+    <div class="pbank"><span class="ph g">"I'll focus on [segment] because they have the highest unmet need."</span><span class="ph g">"I'm intentionally scoping out [X] to go deeper on [Y]."</span></div>
+    <p style="margin-top:14px;font-weight:700">Proposing:</p>
+    <div class="pbank"><span class="ph y">"The MVP version would look like..."</span><span class="ph y">"I'd sequence this as: phase 1 is [quick win], phase 2 is [deeper investment]."</span></div>
+    <p style="margin-top:14px;font-weight:700">Closing:</p>
+    <div class="pbank"><span class="ph r">"My north-star metric for this would be..."</span><span class="ph r">"To summarize: I focused on [user], identified [pain point], and recommend [solution] because [reason]."</span></div>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">💬</span>Model Answer: "Improve Instagram Stories"</h3>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>Click to expand walkthrough</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><span class="tag tag-p">S</span><em>"I'll focus on Instagram Stories on mobile — the creation and viewing experience."</em></p>
+      <p style="margin:10px 0"><span class="tag tag-g">C</span><em>"Three user groups: casual sharers, creators, passive viewers. I'll focus on casual sharers — largest group, directly drives content supply."</em></p>
+      <p style="margin:10px 0"><span class="tag tag-y">O</span><em>"Pain points: (1) creation takes too long, (2) pressure to be polished, (3) limited feedback. I'd rank #2 highest — it's the biggest posting barrier."</em></p>
+      <p style="margin:10px 0"><span class="tag tag-r">P</span><em>"My recommendation: a 'Quick Story' mode — one-tap capture, minimal editing. Like BeReal's simplicity but within Stories."</em></p>
+      <p style="margin:10px 0"><span class="tag tag-p">E</span><em>"Success metric: stories-per-user-per-week for casual sharers. Guardrail: view-through rates to prevent quality decline."</em></p>
+      <div class="note"><strong>Pattern:</strong> Every transition is signposted. Every choice is justified. The answer stays in one lane.</div>
+    </div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-strategy">
+  <div class="stitle">Module 3 — Strategy & Metrics</div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">📊</span>The PULSE Framework (Metrics)</h3>
+    <ol class="steps">
+      <li><span class="slbl">Purpose</span> — Product mission and what success looks like.</li>
+      <li><span class="slbl">User Journey</span> — Awareness → Acquisition → Activation → Engagement → Retention → Monetization.</li>
+      <li><span class="slbl">Lead Metrics</span> — 2-3 leading indicators at each critical funnel stage.</li>
+      <li><span class="slbl">Star Metric</span> — One north-star metric and why it captures user value.</li>
+      <li><span class="slbl">Edge Cases</span> — What metrics miss (gaming, vanity) and guardrails.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">♟️</span>The DRIVE Framework (Strategic Decisions)</h3>
+    <ol class="steps">
+      <li><span class="slbl">Define</span> — Restate the decision. <em>"The core question is whether to [X], given [context]."</em></li>
+      <li><span class="slbl">Research</span> — Market size, competition, user demand, internal capabilities.</li>
+      <li><span class="slbl">Identify Options</span> — 2-3 options including "do nothing."</li>
+      <li><span class="slbl">Value Assessment</span> — Evaluate each on impact, feasibility, risk.</li>
+      <li><span class="slbl">Execute</span> — Recommend one with rollout plan and success criteria.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(251,191,36,.12)">📝</span>Strategy Phrase Bank</h3>
+    <p style="margin-top:8px;font-weight:700">Framing Metrics:</p>
+    <div class="pbank"><span class="ph">"The north-star metric I'd choose is [X] because it most directly captures user value."</span><span class="ph">"This is a leading indicator of [outcome], whereas [Y] is lagging."</span></div>
+    <p style="margin-top:14px;font-weight:700">Analyzing Changes:</p>
+    <div class="pbank"><span class="ph g">"Let me decompose this into components to isolate root cause."</span><span class="ph g">"I'd segment by [user type / platform / geo] to check if this is broad or concentrated."</span><span class="ph g">"First check: is this a data issue vs. a real product change?"</span></div>
+    <p style="margin-top:14px;font-weight:700">Recommending:</p>
+    <div class="pbank"><span class="ph y">"My recommendation is [X] — but let me steelman the counterargument."</span><span class="ph y">"I'd validate with a time-boxed experiment before committing."</span></div>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">💬</span>Model Answers</h3>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>"DAU dropped 10% this week. Diagnose it."</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><strong>1 — Validate:</strong> <em>"First rule out measurement issues — tracking changes, logging outage, definition changes?"</em></p>
+      <p style="margin:8px 0"><strong>2 — Scope:</strong> <em>"Segment the decline: all platforms or iOS/Android? All geos or one region? New vs. existing users?"</em></p>
+      <p style="margin:8px 0"><strong>3 — External:</strong> <em>"Competitor launch? Holiday? PR event?"</em></p>
+      <p style="margin:8px 0"><strong>4 — Internal:</strong> <em>"New version shipped? Reported bugs? Notification or onboarding changes?"</em></p>
+      <p style="margin:8px 0"><strong>5 — Hypothesize:</strong> <em>"Form top 2-3 hypotheses, rank by likelihood, propose investigation plan with turnaround."</em></p>
+    </div></div></div>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>"Should Spotify launch a smart speaker?"</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><span class="tag tag-p">D</span><em>"Core question: enter hardware market with branded speaker, given our primary biz is streaming."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-g">R</span><em>"Three things: % of listening on 3rd-party hardware, hardware margin profile, whether Amazon/Google use speakers as loss-leaders threatening our distribution."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-y">I</span><em>"Three options: build own speaker, deepen hardware partnerships, do nothing."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-r">V</span><em>"Option 1 high risk — incumbents sell at cost. Option 2 moderate risk, high leverage. Option 3 leaves us vulnerable."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-p">E</span><em>"Recommend Option 2: pilot with one partner, measure incremental listening hours, consider Option 1 only if partnerships fail."</em></p>
+      <div class="note"><strong>Notice:</strong> Evaluates "do nothing", shows trade-off thinking, recommends phased approach.</div>
+    </div></div></div>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>"What metrics for Duolingo?"</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><span class="tag tag-p">P</span><em>"Mission: universally accessible language learning. Success = actual proficiency, not just app opens."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-g">U</span><em>"Journey: discover → sign up → onboarding → first lesson → build streak → proficiency milestone. Drop-offs: after onboarding and ~2 weeks."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-y">L</span><em>"Leading indicators: Day-1 completion (activation), weekly active days (engagement), streak distribution (habit), lessons-per-session (depth)."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-r">S</span><em>"North-star: weekly active learners completing 3+ lessons — captures frequency and meaningful engagement."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-p">E</span><em>"Guardrail: proficiency test scores. If we optimize for engagement only, lessons might get too easy."</em></p>
+    </div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-behavioral">
+  <div class="stitle">Module 4 — Behavioral & Leadership</div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">⭐</span>The STAR+ Framework</h3>
+    <p style="color:var(--dim);margin-bottom:14px">Classic STAR, upgraded for PM interviews. Target: 3-4 minutes.</p>
+    <ol class="steps">
+      <li><span class="slbl">Situation</span> — 2-3 sentences. Company, team, stakes. <span class="tag tag-y">~20s</span></li>
+      <li><span class="slbl">Task</span> — YOUR specific responsibility. <span class="tag tag-y">~15s</span></li>
+      <li><span class="slbl">Action</span> — What YOU did. Use "I" not "we." 3-4 specific actions. <span class="tag tag-y">~90s</span></li>
+      <li><span class="slbl">Result</span> — Quantify the outcome with numbers. <span class="tag tag-y">~20s</span></li>
+      <li><span class="slbl">+ Reflection</span> — What you learned or would do differently. <span class="tag tag-y">~20s</span></li>
+      <li><span class="slbl">+ PM Principle</span> — Connect to a broader PM principle. <span class="tag tag-y">~10s</span></li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">📚</span>Story Bank: Competency Map</h3>
+    <table class="ctable">
+      <thead><tr><th>Competency</th><th>Core Question</th></tr></thead>
+      <tbody>
+        <tr><td>Influence Without Authority</td><td>"Tell me about convincing a skeptical stakeholder."</td></tr>
+        <tr><td>Data-Driven Decisions</td><td>"Describe a decision you made using data."</td></tr>
+        <tr><td>Handling Ambiguity</td><td>"Navigating an unclear situation."</td></tr>
+        <tr><td>Shipping Under Constraints</td><td>"Making tough trade-offs."</td></tr>
+        <tr><td>Customer Obsession</td><td>"When a customer insight changed your direction."</td></tr>
+        <tr><td>Failure & Learning</td><td>"A product/launch that failed."</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(251,191,36,.12)">📝</span>Behavioral Phrase Bank</h3>
+    <p style="font-weight:700;margin-top:8px">Setting the Scene:</p>
+    <div class="pbank"><span class="ph">"To give you context, I was leading..."</span><span class="ph">"The stakes were high because..."</span></div>
+    <p style="font-weight:700;margin-top:14px">Showing Ownership:</p>
+    <div class="pbank"><span class="ph g">"I took the lead on..."</span><span class="ph g">"The specific call I made was..."</span><span class="ph g">"I owned the decision to..."</span></div>
+    <p style="font-weight:700;margin-top:14px">Landing Results:</p>
+    <div class="pbank"><span class="ph r">"This directly moved [metric] by [X%]."</span><span class="ph r">"In hindsight, I'd adjust [X], but the core approach was sound because..."</span></div>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">💬</span>Model Answers</h3>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>"Influence without authority"</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><span class="tag tag-p">S</span><em>"PM for checkout flow. 4-second page loads, 2-second threshold. Platform team had their own priorities."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-g">T</span><em>"Needed to convince platform team to prioritize a performance sprint without authority over their roadmap."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-y">A</span><em>"Three actions: (1) Built business case — every 500ms cost ~$2M annually. (2) Met their tech lead 1-on-1, framed as aligned with their reliability SLAs. (3) Proposed time-boxed 2-week sprint to reduce perceived risk."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-r">R</span><em>"Page load → 1.8s. 12% checkout conversion improvement. ~$8M annualized revenue impact."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-p">+</span><em>"Lesson: influence = understanding others' incentives. I'd involve their lead even earlier next time — co-author the problem statement."</em></p>
+      <div class="note"><strong>Notice:</strong> ~3 minutes. Uses "I" throughout. Every action specific. Result quantified. Reflection shows genuine growth.</div>
+    </div></div></div>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>"A product decision that failed"</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c">
+      <p><span class="tag tag-p">S</span><em>"Led launch of social sharing for fitness app. Competitors gaining traction with social features."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-g">T</span><em>"Owned end-to-end product strategy from research through launch."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-y">A</span><em>"Ran surveys showing high stated interest in sharing. Built full social feed with likes, comments, leaderboards. 8 weeks of engineering."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-r">R</span><em>"<5% adoption at 30 days. Users felt self-conscious posting fitness data. Sunset after two quarters."</em></p>
+      <p style="margin:8px 0"><span class="tag tag-p">+</span><em>"Mistake: relying on stated preferences over observed behavior. Now I always run a 'fake door' test before committing engineering resources."</em></p>
+      <div class="note"><strong>Notice:</strong> Owns the mistake directly. Reflection shows a concrete process change, not vague "learned to be careful."</div>
+    </div></div></div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-pacing">
+  <div class="stitle">Module 5 — Pacing & Delivery</div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">⏱️</span>Pacing Blueprint</h3>
+    <p style="color:var(--dim);margin-bottom:14px">Most answers: 3-5 minutes. Ideal time allocation:</p>
+    <div class="scard">
+      <div class="srow"><span class="lbl">Clarifying Qs</span><div class="barbg"><div class="barfill" style="width:10%;background:var(--accent)"></div></div><span class="val" style="color:var(--accent)">10%</span></div>
+      <div class="srow"><span class="lbl">Framework Setup</span><div class="barbg"><div class="barfill" style="width:15%;background:var(--green)"></div></div><span class="val" style="color:var(--green)">15%</span></div>
+      <div class="srow"><span class="lbl">Core Analysis</span><div class="barbg"><div class="barfill" style="width:50%;background:var(--yellow)"></div></div><span class="val" style="color:var(--yellow)">50%</span></div>
+      <div class="srow"><span class="lbl">Recommendation</span><div class="barbg"><div class="barfill" style="width:20%;background:var(--red)"></div></div><span class="val" style="color:var(--red)">20%</span></div>
+      <div class="srow"><span class="lbl">Summary</span><div class="barbg"><div class="barfill" style="width:5%;background:var(--green)"></div></div><span class="val" style="color:var(--green)">5%</span></div>
+    </div>
+    <div class="note"><strong>The #1 pacing mistake:</strong> Spending 60%+ on setup and rushing your recommendation. Flip it — concise setup, generous analysis.</div>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">🎙️</span>Delivery Techniques</h3>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>The Power Pause</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c"><p>Silence is your most underused tool. Pause after hearing the question (15-30s), before your recommendation, after key insights, and between framework sections.</p><p style="margin-top:10px"><strong>Drill:</strong> Read a paragraph aloud. Insert a 2-second pause after every sentence. Your "too slow" is their "just right."</p></div></div></div>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>The Check-In Habit</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c"><p>Every 2 minutes, briefly check in. This transforms monologue into conversation.</p><div class="pbank"><span class="ph">"Should I go deeper here, or move to the next part?"</span><span class="ph">"Am I at the right altitude, or would you like more detail?"</span></div></div></div></div>
+    <div class="acc" onclick="this.classList.toggle('open')"><div class="acc-h"><span>The "Headline First" Technique</span><span class="acc-arr">▼</span></div><div class="acc-b"><div class="acc-c"><p>Lead with your conclusion, then support it.</p><p style="margin-top:8px" class="bad"><strong>Instead of:</strong> "So there are a lot of factors... after weighing everything... I think we should focus on retention."</p><p class="good"><strong>Try:</strong> "My recommendation is to focus on retention. Here's why — three supporting arguments."</p></div></div></div>
+  </div>
+  <div class="card">
+    <h3><span class="ic" style="background:var(--accent-g)">✅</span>Pre-Interview Checklist</h3>
+    <p style="color:var(--dim);margin-bottom:10px">Review 30 minutes before every interview. Click to check off.</p>
+    <ul class="clist">
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>I have 6+ STAR+ stories with quantified results</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>I can recite SCOPE, BUILD, PULSE, DRIVE from memory</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>I've practiced "Let me structure my thinking" naturally</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>Timed answers: behavioral &lt;4 min, product &lt;8 min</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>Eliminated "I think maybe", "basically", "does that make sense?"</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>2-3 thoughtful questions for the interviewer</span></li>
+      <li onclick="this.classList.toggle('ck')"><div class="cbox"></div><span>10-minute warm-up answering a question out loud</span></li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-companies">
+  <div class="stitle">Module 6 — Company Playbooks</div>
+  <p style="color:var(--dim);margin-bottom:24px">Each company has a distinct interview style. Know what they weight most heavily.</p>
+
+  <div class="card"><h3><span class="ic" style="background:var(--accent-g)">Ⓜ</span>Meta</h3><div class="card-grid"><div><p style="color:var(--dim);font-size:.88rem">Fast-paced, execution-oriented. Heavy product sense with real Meta products. Think at billions-scale.</p><div style="margin-top:8px"><span class="tag tag-p">Product Sense 40%</span><span class="tag tag-r">Execution 30%</span><span class="tag tag-g">Leadership 30%</span></div></div><div><p style="font-weight:700;margin-bottom:6px">Key Tips</p><p style="color:var(--dim);font-size:.88rem">Ground ideas in "connecting people." Avoid niche features. In execution rounds, be very specific about prioritization. Use: "impact," "velocity," "move fast."</p><div class="pbank" style="margin-top:8px"><span class="ph">"At Meta's scale, even 0.5% improvement translates to millions of users."</span></div></div></div></div>
+
+  <div class="card"><h3><span class="ic" style="background:rgba(52,211,153,.12)">G</span>Google</h3><div class="card-grid"><div><p style="color:var(--dim);font-size:.88rem">Most analytical of big tech. Rigorous metrics, estimation problems, technical depth. Values "Googleyness" — intellectual humility + strong opinions loosely held.</p><div style="margin-top:8px"><span class="tag tag-y">Analytical 35%</span><span class="tag tag-p">Product 25%</span><span class="tag tag-g">Strategy 20%</span><span class="tag tag-r">Leadership 20%</span></div></div><div><p style="font-weight:700;margin-bottom:6px">Key Tips</p><p style="color:var(--dim);font-size:.88rem">Show your math. Estimate market sizes, decompose metrics out loud. Show intellectual curiosity.</p><div class="pbank" style="margin-top:8px"><span class="ph">"Let me decompose this metric to identify which component is driving the change."</span></div></div></div></div>
+
+  <div class="card"><h3><span class="ic" style="background:rgba(251,191,36,.12)">A</span>Amazon</h3><div class="card-grid"><div><p style="color:var(--dim);font-size:.88rem">Revolves around 16 Leadership Principles. Every question maps to 1-2 LPs. Study them — they're the scoring rubric.</p><div style="margin-top:8px"><span class="tag tag-r">Leadership Principles 50%</span><span class="tag tag-p">Product 25%</span><span class="tag tag-y">Bar Raiser 25%</span></div></div><div><p style="font-weight:700;margin-bottom:6px">Top LPs for PMs</p><div class="pbank"><span class="ph y">Customer Obsession</span><span class="ph y">Bias for Action</span><span class="ph y">Ownership</span><span class="ph y">Dive Deep</span><span class="ph y">Deliver Results</span></div><p style="color:var(--dim);font-size:.85rem;margin-top:8px">Use STAR tightly. Say "I" not "we." Always quantify results.</p></div></div></div>
+
+  <div class="card"><h3><span class="ic" style="background:var(--accent-g)">M</span>Microsoft</h3><div class="card-grid"><div><p style="color:var(--dim);font-size:.88rem">Blends product design with business strategy. Think across the full stack — UX to platform economics.</p><div style="margin-top:8px"><span class="tag tag-p">Product 30%</span><span class="tag tag-g">Strategy 30%</span><span class="tag tag-r">Collaboration 20%</span><span class="tag tag-y">Technical 20%</span></div></div><div><p style="font-weight:700;margin-bottom:6px">Key Tips</p><p style="color:var(--dim);font-size:.88rem">Think in ecosystems — how does it connect to Office, Azure, Teams? Show "growth mindset."</p><div class="pbank" style="margin-top:8px"><span class="ph">"This creates value across the Microsoft ecosystem by connecting [A] with [B]."</span></div></div></div></div>
+
+  <div class="card"><h3><span class="ic" style="background:rgba(248,113,113,.12)">🍎</span>Apple</h3><div class="card-grid"><div><p style="color:var(--dim);font-size:.88rem">Uniquely design-obsessed. Deep on craft, detail, and user experience. Care deeply about narrative and product vision.</p><div style="margin-top:8px"><span class="tag tag-p">Design 35%</span><span class="tag tag-g">Vision 25%</span><span class="tag tag-y">Technical 20%</span><span class="tag tag-r">Collaboration 20%</span></div></div><div><p style="font-weight:700;margin-bottom:6px">Key Tips</p><p style="color:var(--dim);font-size:.88rem">Apple values saying "no." Show judgment about what to leave out. Describe features with sensory detail. Privacy is a core value.</p><div class="pbank" style="margin-top:8px"><span class="ph">"The magic is in what we chose to leave out — exactly what users need, nothing more."</span></div></div></div></div>
+
+  <div class="card">
+    <h3><span class="ic" style="background:rgba(52,211,153,.12)">📋</span>Quick Reference</h3>
+    <table class="ctable">
+      <thead><tr><th>Company</th><th>Lead With</th><th>Avoid</th><th>Differentiator</th></tr></thead>
+      <tbody>
+        <tr><td>Meta</td><td>Scale, speed, impact</td><td>Slow/incremental thinking</td><td>Think in billions</td></tr>
+        <tr><td>Google</td><td>Analytical rigor</td><td>Hand-wavy reasoning</td><td>Do the math out loud</td></tr>
+        <tr><td>Amazon</td><td>Leadership Principles</td><td>"We" language, vague results</td><td>Map every story to an LP</td></tr>
+        <tr><td>Microsoft</td><td>Ecosystem thinking</td><td>Siloed product thinking</td><td>Connect to the platform</td></tr>
+        <tr><td>Apple</td><td>Design craft, narrative</td><td>Feature-dumping</td><td>Show what you'd say no to</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+<script>
+// Navigation
+document.querySelectorAll('.nav button[data-p]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
+  document.querySelectorAll('.pg').forEach(g => g.classList.remove('on'));
+  b.classList.add('on');
+  const pg = document.getElementById('pg-' + b.dataset.p);
+  if (pg) pg.classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}));
+
+// Accordion toggle
+document.querySelectorAll('.acc-h').forEach(h => h.addEventListener('click', () => {
+  h.parentElement.classList.toggle('open');
+}));
+
+// Click-to-copy phrases
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('ph')) {
+    navigator.clipboard.writeText(e.target.textContent);
+    e.target.classList.add('copied');
+    const t = e.target.textContent;
+    e.target.textContent = 'Copied!';
+    setTimeout(() => { e.target.textContent = t; e.target.classList.remove('copied'); }, 1000);
+  }
+});
+</script>
+</body>
+</html>
