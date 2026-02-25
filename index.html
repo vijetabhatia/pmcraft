@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PMCraft — PM Interview Communication Trainer</title>
+<meta name="description" content="Master PM interview communication with structured frameworks, daily drills, and gamified progress tracking.">
+<meta property="og:title" content="PMCraft — PM Interview Communication Trainer">
+<meta property="og:description" content="Frameworks, power phrases, timed drills, and gamified progress tracking to ace your PM interviews.">
+<meta property="og:type" content="website">
 <style>
 :root {
   --bg:#0c0e16; --surface:#151823; --surface2:#1e2233; --surface3:#272c3f;
@@ -188,66 +192,111 @@ a{color:var(--cyan);text-decoration:none}
 textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.5;resize:vertical;margin:9px 0}textarea:focus{outline:none;border-color:var(--accent)}
 .stitle{font-size:1.2rem;font-weight:800;margin-bottom:14px}
 
-/* ── LANDING ── */
-.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;background:linear-gradient(160deg,#12082e 0%,#0c0e16 40%,#081a2d 100%);position:relative;overflow:hidden}
-.landing::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(124,111,255,.1) 0%,transparent 70%);top:-250px;right:-150px}
-.landing::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(52,211,153,.06) 0%,transparent 70%);bottom:-150px;left:-100px}
-.landing .brand{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.15;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#c9c4ff 40%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
-.landing .sub{font-size:1.15rem;color:var(--dim);max-width:560px;margin-bottom:36px;position:relative;z-index:1}
-.landing .tagline{display:inline-block;padding:6px 18px;border-radius:20px;background:rgba(124,111,255,.12);color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;border:1px solid rgba(124,111,255,.2);position:relative;z-index:1}
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:700px;margin:0 auto 40px;position:relative;z-index:1}
-.feat-card{background:rgba(21,24,35,.7);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;backdrop-filter:blur(8px)}
-.feat-card .fi{font-size:1.8rem;margin-bottom:8px}
-.feat-card h4{font-size:.92rem;margin-bottom:4px}
-.feat-card p{font-size:.78rem;color:var(--dim)}
-.cta-btn{padding:14px 40px;border-radius:14px;border:none;font-size:1.05rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),#22d3ee);color:#fff;transition:all .3s;position:relative;z-index:1;box-shadow:0 4px 24px rgba(124,111,255,.3)}
-.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,111,255,.4)}
-.hidden{display:none!important}
 
-/* ── STREAK CALENDAR ── */
-.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
-.cal-cell{aspect-ratio:1;border-radius:4px;background:var(--surface2);position:relative}
-.cal-cell.active{background:rgba(124,111,255,.3)}
-.cal-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
-.cal-cell.l1{background:rgba(124,111,255,.2)}.cal-cell.l2{background:rgba(124,111,255,.35)}
-.cal-cell.l3{background:rgba(124,111,255,.55)}.cal-cell.l4{background:var(--accent)}
-.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
-.cal-days span{text-align:center;font-size:.65rem;color:var(--dim);font-weight:600}
 
-/* ── DIFFICULTY TOGGLE ── */
-.diff-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:9px;padding:3px;margin-bottom:16px;width:fit-content}
-.diff-btn{padding:6px 16px;border:none;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;background:transparent;color:var(--dim);font-family:inherit}
-.diff-btn.on{background:var(--accent);color:#fff}
-.diff-btn.locked{opacity:.4;cursor:not-allowed}
-
-/* ── EXPORT ── */
-.export-card{background:linear-gradient(135deg,rgba(124,111,255,.08),rgba(52,211,153,.04));border:1px solid rgba(124,111,255,.15);border-radius:14px;padding:22px;margin-bottom:20px;text-align:center}
 
 @media(max-width:640px){.opts,.card-grid{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr 1fr}.topbar{padding:8px 14px}.pg{padding:20px 14px 60px}.feat-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
+<!-- ═══ APP WRAPPER ═══ -->
+<div id="appWrapper">
+
+<!-- ═══ TOPBAR ═══ -->
 <div class="topbar">
   <div class="topbar-left">
     <div class="logo">PM Masterclass</div>
+    <div class="streak-badge"><span>🔥</span><span id="sCount">0</span> day streak</div>
+  </div>
+  <div class="topbar-right">
+    <div class="lvl-badge" id="lvlB">Level 1</div>
+    <div class="xp-mini">
+      <span id="xpT">0/100 XP</span>
+      <div class="xp-bar-mini"><div class="xp-fill-mini" id="xpF" style="width:0%"></div></div>
+    </div>
   </div>
 </div>
 
-<!-- NAV -->
+<!-- ═══ NAV ═══ -->
 <div class="nav" id="mainNav">
-  <button class="on" data-p="foundations">Foundations</button>
+  <button class="on" data-p="dash">Dashboard</button>
+  <button data-p="drills">Daily Drills</button>
+  <button data-p="deep">Deep Practice</button>
+  <div class="sep"></div>
+  <button data-p="foundations">Foundations</button>
   <button data-p="product">Product Sense</button>
   <button data-p="strategy">Strategy</button>
   <button data-p="behavioral">Behavioral</button>
   <button data-p="pacing">Pacing</button>
   <button data-p="companies">Companies</button>
+  <button data-p="history">History</button>
 </div>
 
 <!-- ══════════════════════════════════════════ -->
-<div class="pg on" id="pg-foundations" style="">
+<!-- DASHBOARD                                  -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pg on" id="pg-dash">
+  <div class="stitle">Today's Dashboard</div>
+  <div class="dgrid">
+    <div class="dstat"><div class="v" style="color:var(--yellow)" id="ds1">0</div><div class="l">Day Streak</div></div>
+    <div class="dstat"><div class="v" style="color:var(--accent)" id="ds2">0</div><div class="l">Total XP</div></div>
+    <div class="dstat"><div class="v" style="color:var(--green)" id="ds3">0</div><div class="l">Drills Done</div></div>
+    <div class="dstat"><div class="v" style="color:var(--cyan)" id="ds4">—</div><div class="l">Accuracy</div></div>
+  </div>
+  <div class="radar-wrap">
+    <h3>Skill Radar</h3>
+    <p style="color:var(--dim);font-size:.85rem;margin-bottom:14px">Your growth across 5 PM communication dimensions. Updates via Deep Practice self-ratings.</p>
+    <canvas id="radarC" width="340" height="340"></canvas>
+  </div>
+  
+  
+  <div class="stitle" style="margin-top:20px">Today's Quests</div>
+  <div class="qcard" id="q1" onclick="go('drills')"><div class="qic" style="background:rgba(124,111,255,.12)">⚡</div><div class="qinfo"><h4>Phrase Mastery Drill</h4><p>5-question phrase quiz to sharpen vocabulary</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
+  <div class="qcard" id="q2" onclick="go('drills')"><div class="qic" style="background:rgba(52,211,153,.12)">🧩</div><div class="qinfo"><h4>Framework Recall Drill</h4><p>Test SCOPE, DRIVE, STAR+, PULSE memory</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
+  <div class="qcard" id="q3" onclick="go('deep')"><div class="qic" style="background:rgba(34,211,238,.12)">🎤</div><div class="qinfo"><h4>Deep Practice: Timed Mock</h4><p>Answer one full PM question and self-rate</p></div><div class="qxp">+50 XP</div><div class="qchk"></div></div>
+  <div class="qcard" id="q4" onclick="go('drills')"><div class="qic" style="background:rgba(244,114,182,.12)">🔄</div><div class="qinfo"><h4>Word Swap Drill</h4><p>Replace weak phrases with power phrases</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- DAILY DRILLS                               -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-drills">
+  <div class="stitle">Quick-Fire Drills</div>
+  <p style="color:var(--dim);margin-bottom:20px">Short exercises — 2-3 minutes each. Build muscle memory for frameworks, phrases, and word choice.</p>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
+    <button class="btn btn-a" onclick="startDrill('phrase')">Phrase Mastery</button>
+    <button class="btn btn-g" onclick="startDrill('framework')">Framework Recall</button>
+    <button class="btn btn-g" onclick="startDrill('swap')">Word Swap</button>
+  </div>
+  <div id="drillArea"></div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- DEEP PRACTICE                              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-deep">
+  <div class="stitle">Deep Practice</div>
+  <p style="color:var(--dim);margin-bottom:20px">One full question, timed. Answer out loud (record on your phone), then self-rate and reflect.</p>
+  <div id="deepArea">
+    <div class="expanel" id="deepSetup">
+      <h3>Choose Your Question Type</h3>
+      <p class="sub">Pick a category, then answer the timed question out loud.</p>
+      <div class="bgrp" style="justify-content:flex-start">
+        <button class="btn btn-a" onclick="startDeep('product')">Product Sense</button>
+        <button class="btn btn-g" onclick="startDeep('strategy')">Strategy & Metrics</button>
+        <button class="btn btn-g" onclick="startDeep('behavioral')">Behavioral</button>
+        <button class="btn btn-g" onclick="startDeep('random')">Surprise Me</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- FOUNDATIONS                                 -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-foundations">
   <div class="stitle">Module 1 — Communication Foundations</div>
   <p style="color:var(--dim);margin-bottom:28px">The three pillars every strong PM communicator masters: Structure, Word Choice, and Pacing.</p>
 
@@ -300,7 +349,8 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════ -->
+<!-- PRODUCT SENSE                              -->
 <!-- ══════════════════════════════════════════ -->
 <div class="pg" id="pg-product">
   <div class="stitle">Module 2 — Product Sense & Design</div>
@@ -349,7 +399,8 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════ -->
+<!-- STRATEGY                                   -->
 <!-- ══════════════════════════════════════════ -->
 <div class="pg" id="pg-strategy">
   <div class="stitle">Module 3 — Strategy & Metrics</div>
@@ -409,7 +460,8 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════ -->
+<!-- BEHAVIORAL                                 -->
 <!-- ══════════════════════════════════════════ -->
 <div class="pg" id="pg-behavioral">
   <div class="stitle">Module 4 — Behavioral & Leadership</div>
@@ -469,7 +521,8 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════ -->
+<!-- PACING                                     -->
 <!-- ══════════════════════════════════════════ -->
 <div class="pg" id="pg-pacing">
   <div class="stitle">Module 5 — Pacing & Delivery</div>
@@ -506,7 +559,8 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
-
+<!-- ══════════════════════════════════════════ -->
+<!-- COMPANIES                                  -->
 <!-- ══════════════════════════════════════════ -->
 <div class="pg" id="pg-companies">
   <div class="stitle">Module 6 — Company Playbooks</div>
@@ -537,34 +591,207 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
   </div>
 </div>
 
+<!-- ══════════════════════════════════════════ -->
+<!-- HISTORY                                    -->
+<!-- ══════════════════════════════════════════ -->
+<div class="pg" id="pg-history">
+  <div class="stitle">Session History</div>
+  <p style="color:var(--dim);margin-bottom:20px">Your practice log. Consistency beats intensity.</p>
+  <div id="histList"><p style="color:var(--dim);text-align:center;padding:40px">No sessions yet. Complete a drill to see your history here.</p></div>
+</div>
 
+<!-- close appWrapper -->
+</div>
 
+<!-- ═══ LEVEL UP ═══ -->
+<div class="lvup" id="lvUp"><div class="lvup-in"><div class="big">🏆</div><h2 id="lvUpT">Level 2!</h2><p id="lvUpS">New title: "Structured Thinker"</p><button class="btn btn-a" style="margin-top:18px" onclick="document.getElementById('lvUp').classList.remove('on')">Continue</button></div></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SCRIPTS                                    -->
+<!-- ══════════════════════════════════════════ -->
 <script>
-// Navigation
-document.querySelectorAll('.nav button[data-p]').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
-  document.querySelectorAll('.pg').forEach(g => g.classList.remove('on'));
-  b.classList.add('on');
-  const pg = document.getElementById('pg-' + b.dataset.p);
-  if (pg) pg.classList.add('on');
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}));
+// ─── LANDING ───
+// Auto-enter if returning user
 
-// Accordion toggle
-document.querySelectorAll('.acc-h').forEach(h => h.addEventListener('click', () => {
-  h.parentElement.classList.toggle('open');
-}));
+// ─── GAME STATE ───
+const LVLS=[{n:"Novice",x:0},{n:"Structured Thinker",x:100},{n:"Framework Builder",x:250},{n:"Phrase Crafter",x:500},{n:"Signal Sender",x:800},{n:"Mock Master",x:1200},{n:"Interview Ready",x:1800},{n:"PM Communicator",x:2500},{n:"Interview Legend",x:3500}];
+let S=load();
+function def(){return{xp:0,streak:0,lastDate:null,drills:0,correct:0,total:0,skills:{structure:1,words:1,pacing:1,confidence:1,conciseness:1},hist:[],qToday:[]}}
+function load(){try{const s=JSON.parse(localStorage.getItem('pmMC'));if(s&&s.xp!==undefined){const t=new Date().toDateString();if(s.lastDate!==t){if(s.lastDate!==new Date(Date.now()-864e5).toDateString())s.streak=0;s.qToday=[]}return s}}catch(e){}return def()}
+function save(){localStorage.setItem('pmMC',JSON.stringify(S))}
+function getLvl(){let l=0;for(let i=LVLS.length-1;i>=0;i--)if(S.xp>=LVLS[i].x){l=i;break}return l}
+function nxtXP(){const l=getLvl();return l>=LVLS.length-1?S.xp:LVLS[l+1].x}
+function curXP(){return LVLS[getLvl()].x}
+function addXP(amt,src){const ol=getLvl();S.xp+=amt;const t=new Date().toDateString();if(S.lastDate!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.lastDate===y||!S.lastDate?S.streak+1:1;S.lastDate=t}S.drills++;S.hist.unshift({d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),t:src,xp:amt,tm:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});if(S.hist.length>50)S.hist=S.hist.slice(0,50);save();ui();if(getLvl()>ol)setTimeout(()=>{document.getElementById('lvUpT').textContent=`Level ${getLvl()+1}!`;document.getElementById('lvUpS').textContent=`New title: "${LVLS[getLvl()].n}"`;document.getElementById('lvUp').classList.add('on')},500)}
+function cQuest(q){if(!S.qToday.includes(q)){S.qToday.push(q);save();ui()}}
+function ui(){
+  document.getElementById('sCount').textContent=S.streak;
+  const l=getLvl(),c=curXP(),n=nxtXP(),p=n>c?((S.xp-c)/(n-c))*100:100;
+  document.getElementById('lvlB').textContent=`Level ${l+1}`;
+  document.getElementById('xpT').textContent=`${S.xp-c}/${n-c} XP`;
+  document.getElementById('xpF').style.width=p+'%';
+  document.getElementById('ds1').textContent=S.streak;
+  document.getElementById('ds2').textContent=S.xp;
+  document.getElementById('ds3').textContent=S.drills;
+  document.getElementById('ds4').textContent=S.total>0?Math.round((S.correct/S.total)*100)+'%':'—';
+  ['q1','q2','q3','q4'].forEach(q=>{const e=document.getElementById(q);e&&(S.qToday.includes(q)?e.classList.add('done'):e.classList.remove('done'))});
+  drawRadar();renderHist()
+}
 
-// Click-to-copy phrases
-document.addEventListener('click', e => {
-  if (e.target.classList.contains('ph')) {
-    navigator.clipboard.writeText(e.target.textContent);
-    e.target.classList.add('copied');
-    const t = e.target.textContent;
-    e.target.textContent = 'Copied!';
-    setTimeout(() => { e.target.textContent = t; e.target.classList.remove('copied'); }, 1000);
-  }
-});
+// ─── NAV ───
+document.querySelectorAll('.nav button[data-p]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.p)));
+function go(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.pg').forEach(g=>g.classList.remove('on'));const btn=document.querySelector(`.nav button[data-p="${p}"]`);if(btn)btn.classList.add('on');const pg=document.getElementById('pg-'+p);if(pg)pg.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+
+// ─── PHRASES COPY ───
+document.addEventListener('click',e=>{if(e.target.classList.contains('ph')){navigator.clipboard.writeText(e.target.textContent.replace(/[\u201C\u201D]/g,'"'));e.target.classList.add('copied');const t=e.target.textContent;e.target.textContent='Copied!';setTimeout(()=>{e.target.textContent=t;e.target.classList.remove('copied')},1000)}});
+
+
+// ─── RADAR ───
+function drawRadar(){
+  const cv=document.getElementById('radarC');if(!cv)return;const ctx=cv.getContext('2d'),sz=cv.width,cx=sz/2,cy=sz/2,mr=sz*.38;ctx.clearRect(0,0,sz,sz);
+  const lb=['Structure','Word Choice','Pacing','Confidence','Conciseness'],ks=['structure','words','pacing','confidence','conciseness'],n=5,as=-Math.PI/2,st=Math.PI*2/n;
+  for(let r=1;r<=5;r++){const rd=(r/5)*mr;ctx.beginPath();for(let i=0;i<=n;i++){const a=as+i*st,x=cx+rd*Math.cos(a),y=cy+rd*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.strokeStyle='rgba(42,46,66,.8)';ctx.lineWidth=1;ctx.stroke()}
+  for(let i=0;i<n;i++){const a=as+i*st;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+mr*Math.cos(a),cy+mr*Math.sin(a));ctx.strokeStyle='rgba(42,46,66,.6)';ctx.stroke()}
+  ctx.beginPath();for(let i=0;i<=n;i++){const idx=i%n,v=S.skills[ks[idx]]/5,a=as+idx*st,x=cx+v*mr*Math.cos(a),y=cy+v*mr*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.fillStyle='rgba(124,111,255,.2)';ctx.fill();ctx.strokeStyle='rgba(124,111,255,.8)';ctx.lineWidth=2.5;ctx.stroke();
+  for(let i=0;i<n;i++){const v=S.skills[ks[i]]/5,a=as+i*st,x=cx+v*mr*Math.cos(a),y=cy+v*mr*Math.sin(a);ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle='#7c6fff';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}
+  ctx.textAlign='center';for(let i=0;i<n;i++){const a=as+i*st,lx=cx+(mr+22)*Math.cos(a),ly=cy+(mr+22)*Math.sin(a);ctx.font='600 11px "Segoe UI",system-ui';ctx.fillStyle='#e8e6ef';ctx.fillText(lb[i],lx,ly+4);ctx.font='700 10px "Segoe UI",system-ui';ctx.fillStyle='#7c6fff';ctx.fillText(S.skills[ks[i]]+'/5',lx,ly+16)}
+}
+
+// ─── DRILLS (Easy / Medium / Hard) ───
+const PH_E=[
+  {q:'Buy thinking time after a question:',c:'"Let me structure my thinking here."',w:['"That\'s a great question!"','"Hmm, I think maybe..."','"So basically..."']},
+  {q:'Walk through 3 parts of your answer:',c:'"I\'ll break this into three parts."',w:['"There are lots to consider."','"I\'ll try to cover everything."','"Let me just go through all of this."']},
+  {q:'Show conviction in your recommendation:',c:'"If I had to bet, I\'d go with X."',w:['"I think maybe we could do X?"','"X could sort of work."','"I guess X might be an option."']},
+  {q:'Transition from first to second point:',c:'"Now pivoting to the second dimension..."',w:['"Also..."','"And then there\'s this other thing..."','"Oh, and another point..."']},
+  {q:'Close your answer with impact:',c:'"The key insight driving my thinking is..."',w:['"So yeah, that\'s basically it."','"Does that make sense?"','"I hope that answers your question."']},
+  {q:'Show trade-off thinking:',c:'"The trade-off here is speed vs. completeness."',w:['"We could do both, honestly."','"It\'s kind of complicated."','"There are pros and cons."']},
+  {q:'Check in mid-answer:',c:'"Should I go deeper here, or move on?"',w:['"Am I making sense?"','"Is this what you wanted?"','"Should I keep going or...?"']},
+  {q:'Be decisive despite uncertainty:',c:'"My conviction is highest on X. I\'d validate Y with data."',w:['"I\'m not really sure."','"I think maybe it could be X?"','"Hard to say without more info."']},
+  {q:'Explain why you chose one option:',c:'"Given the constraints, I\'d prioritize X over Y because..."',w:['"I just think X is better."','"Y is fine too, but X okay."','"I would just go with X."']},
+  {q:'Frame a risk:',c:'"The risk I\'d be most concerned about is..."',w:['"I guess there could be issues."','"There are obviously some risks."','"It might not work, basically."']},
+];
+
+
+
+const FW_E=[
+  {q:'In SCOPE, what does "C" stand for?',c:'Customers',w:['Context','Constraints','Criteria']},
+  {q:'In STAR+, the "+" adds what?',c:'Reflection + PM Principle',w:['Risk + Mitigation','Retrospective + Plan','Research + Pivot']},
+  {q:'In PULSE, what does "S" stand for?',c:'Star Metric (north-star)',w:['Strategy','Segments','Success KPIs']},
+  {q:'In SCOPE, what follows Opportunities?',c:'Proposals (2-3 solutions)',w:['Evaluate','Customers','Situation']},
+  {q:'In DRIVE, what does "I" stand for?',c:'Identify Options',w:['Investigate Market','Implement Plan','Iterate Solution']},
+  {q:'In STAR+, how long should Action be?',c:'~90 seconds (longest part)',w:['~30 seconds','~3 minutes','~15 seconds']},
+  {q:'"Core Analysis" should take what % of a 5-min answer?',c:'50%',w:['20%','30%','70%']},
+  {q:'In BUILD, what does "I" stand for?',c:'Insights (journey + unmet need)',w:['Iterate','Implement','Investigate']},
+  {q:'When to check in during a long answer?',c:'Every ~2 minutes',w:['Only at the end','Every 30 seconds','Only if interrupted']},
+  {q:'DRIVE: what\'s unique about "Identify Options"?',c:'Always include "do nothing"',w:['Only list 2 options','Skip if obvious','Focus only on best']},
+];
+
+
+
+const SW_E=[
+  {w:'"I think maybe we could sort of look into this."',s:'"My recommendation is to investigate this."',x:['"We should basically look into it."','"I would just check it out."','"Might be worth exploring, I guess."']},
+  {w:'"That\'s a really good question."',s:'"Let me think through that for a moment."',x:['"Great question! So basically..."','"Hmm, interesting. I think maybe..."','"Obviously that\'s important."']},
+  {w:'"Does that make sense?"',s:'"I\'m happy to go deeper on any part of that."',x:['"Do you get what I mean?"','"Is that clear enough?"','"Am I making sense?"']},
+  {w:'"We could do A or B or C or D..."',s:'"I see three options. I\'d recommend A because..."',x:['"Tons of options here."','"We could basically try anything."','"Let me list everything."']},
+  {w:'"I would just add a feature for that."',s:'"I would add a targeted feature for this use case."',x:['"I\'d basically build something."','"We could sort of make a feature."','"Maybe a feature would help."']},
+  {w:'"Basically, users don\'t like it."',s:'"The core problem: users experience friction at [specific point]."',x:['"Obviously users don\'t enjoy it."','"Users basically have issues."','"I guess they\'re not happy."']},
+  {w:'"I think the metric would go up."',s:'"I\'d expect a [X%] lift in [metric] based on [reasoning]."',x:['"The numbers would be good."','"It would probably improve things."','"Metrics would obviously improve."']},
+  {w:'"We need to make it better."',s:'"The specific improvement I\'d prioritize is [X] because it addresses [pain point]."',x:['"We should just improve the UX."','"It basically needs work."','"Let\'s make it more user-friendly."']},
+];
+
+
+
+function getDrillPool(type){
+  if(type==='phrase')return PH_E;
+  if(type==='framework')return FW_E;
+  return SW_E;
+}
+
+let cDrill=null,dIdx=0,dScore=0,dTotal=0,dType='';
+function startDrill(type){dType=type;dIdx=0;dScore=0;const pool=getDrillPool(type);dTotal=Math.min(pool.length,5);cDrill=shuf(pool).slice(0,dTotal);renderDQ()}
+function renderDQ(){
+  const a=document.getElementById('drillArea');
+  if(dIdx>=cDrill.length){finishDrill();return}
+  const q=cDrill[dIdx],isSw=dType==='swap';
+  const qt=isSw?`Replace this weak phrase:<br><span style="color:var(--red);font-style:italic">${q.w}</span>`:q.q;
+  const opts=shuf([{t:isSw?q.s:q.c,ok:true},...(isSw?q.x:q.w).map(w=>({t:w,ok:false}))]);
+  a.innerHTML=`<div class="expanel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3>${dType==='phrase'?'Phrase Mastery':dType==='framework'?'Framework Recall':'Word Swap'}</h3><span style="color:var(--dim);font-size:.85rem">Q ${dIdx+1}/${dTotal}</span></div><div class="drillq">${qt}</div><div class="opts">${opts.map(o=>`<button class="optb" onclick="chkD(this,${o.ok})">${o.t}</button>`).join('')}</div><div class="fb" id="dFb"></div></div>`
+}
+function chkD(btn,ok){
+  const bs=btn.parentElement.querySelectorAll('.optb');
+  const correct=dType==='swap'?cDrill[dIdx].s:cDrill[dIdx].c;
+  bs.forEach(b=>{b.classList.add('dis');if(b.textContent===correct)b.classList.add('ok')});
+  const fb=document.getElementById('dFb');S.total++;
+  if(ok){btn.classList.add('ok');dScore++;S.correct++;fb.className='fb ok';fb.textContent='✓ Correct! That\'s the power phrase.'}
+  else{btn.classList.add('no');fb.className='fb no';fb.textContent='✗ Not quite. The highlighted answer is strongest.'}
+  save();setTimeout(()=>{dIdx++;renderDQ()},1200)
+}
+function finishDrill(){
+  const a=document.getElementById('drillArea'),pct=Math.round(dScore/dTotal*100),xp=15+dScore*3;
+  a.innerHTML=`<div class="expanel" style="text-align:center"><div style="font-size:3rem;margin-bottom:6px">${dScore>=4?'🎉':dScore>=2?'👍':'💪'}</div><h3>Drill Complete!</h3><p style="font-size:1.4rem;margin:6px 0;letter-spacing:3px">${dScore>=5?'⭐⭐⭐':dScore>=3?'⭐⭐':'⭐'}</p><p style="font-size:1.05rem">${dScore}/${dTotal} correct (${pct}%)</p><div style="font-size:1.4rem;font-weight:800;color:var(--accent);margin:10px 0">+${xp} XP</div><div class="bgrp"><button class="btn btn-a" onclick="startDrill('${dType}')">Try Again</button><button class="btn btn-g" onclick="go('dash')">Dashboard</button></div></div>`;
+  const qm={phrase:'q1',framework:'q2',swap:'q4'};if(qm[dType])cQuest(qm[dType]);addXP(xp,dType==='phrase'?'Phrase Drill':dType==='framework'?'Framework Drill':'Word Swap Drill')
+}
+
+// ─── DEEP PRACTICE ───
+const DQ={
+  product:[
+    {q:"How would you improve Google Maps for daily commuters?",h:"Use SCOPE. Target: 5-8 min.",f:"SCOPE"},
+    {q:"Design a feature for Spotify to help users discover podcasts.",h:"Use BUILD.",f:"BUILD"},
+    {q:"How would you improve the checkout experience on Amazon?",h:"Use SCOPE. Focus on friction.",f:"SCOPE"},
+    {q:"You're PM for Uber Eats. How would you increase order frequency?",h:"Use SCOPE. Segment by behavior.",f:"SCOPE"},
+    {q:"Design a health-tracking feature for Apple Watch.",h:"Use BUILD.",f:"BUILD"},
+    {q:"How would you improve LinkedIn for job seekers?",h:"Use SCOPE.",f:"SCOPE"},
+  ],
+  strategy:[
+    {q:"DAU on your social app dropped 10%. Diagnose it.",h:"Decompose, segment, check internal+external.",f:"PULSE"},
+    {q:"Should Netflix launch a free ad-supported tier?",h:"Use DRIVE. Consider cannibalization.",f:"DRIVE"},
+    {q:"Sign-ups up 30% but 7-day retention down 15%. Explain.",h:"Check acquisition channel quality.",f:"PULSE"},
+    {q:"What metrics would you track for a food delivery app?",h:"Use PULSE. Map full funnel.",f:"PULSE"},
+    {q:"Should Slack build a video calling feature?",h:"Use DRIVE. Build vs. buy vs. partner.",f:"DRIVE"},
+  ],
+  behavioral:[
+    {q:"Tell me about launching something with incomplete data.",h:"Use STAR+. Judgment under uncertainty.",f:"STAR+"},
+    {q:"Describe a time you influenced without authority.",h:"Use STAR+. How you built alignment.",f:"STAR+"},
+    {q:"A product decision you'd change in hindsight.",h:"Use STAR+. Show self-awareness.",f:"STAR+"},
+    {q:"How did you handle a disagreement with engineering?",h:"Use STAR+. Empathy + collaboration.",f:"STAR+"},
+    {q:"A time you had to cut scope to meet a deadline.",h:"Use STAR+. Prioritization thinking.",f:"STAR+"},
+    {q:"Customer research that changed your roadmap.",h:"Use STAR+. Insight → action.",f:"STAR+"},
+  ]
+};
+let dTmr=null,dSec=0,dTot=0,dRun=false,curDQ=null;
+function startDeep(cat){
+  const cats=cat==='random'?['product','strategy','behavioral']:[cat];
+  const c=cats[Math.floor(Math.random()*cats.length)],pool=DQ[c],q=pool[Math.floor(Math.random()*pool.length)];
+  curDQ={...q,cat:c};const tm={product:360,strategy:300,behavioral:240};dTot=tm[c];dSec=dTot;dRun=false;
+  const cl=c==='product'?'var(--accent)':c==='strategy'?'var(--cyan)':'var(--pink)',cn=c==='product'?'Product Sense':c==='strategy'?'Strategy & Metrics':'Behavioral';
+  document.getElementById('deepArea').innerHTML=`<div class="expanel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px"><h3>Deep Practice</h3><span style="background:${cl}20;color:${cl};padding:3px 10px;border-radius:7px;font-size:.78rem;font-weight:700">${cn} — ${q.f}</span></div><p class="sub">Answer out loud. Record on your phone for review.</p><div class="drillq" style="text-align:center;margin:20px 0">"${q.q}"</div><div class="hint">💡 ${q.h}</div><div class="etime" id="dTD">${fmt(dSec)}</div><div class="etbar"><div class="etfill" id="dTF" style="width:0%"></div></div><p id="dTH" style="color:var(--dim);font-size:.82rem;text-align:center;margin-bottom:10px">Press Start when ready.</p><div class="bgrp"><button class="btn btn-a" id="dSB" onclick="togDT()">Start</button><button class="btn btn-g" onclick="finDeep()">I'm Done — Score Myself</button></div></div>`
+}
+function togDT(){
+  if(dRun){clearInterval(dTmr);dRun=false;document.getElementById('dSB').textContent='Resume'}
+  else{dRun=true;document.getElementById('dSB').textContent='Pause';dTmr=setInterval(()=>{if(dSec<=0){clearInterval(dTmr);dRun=false;document.getElementById('dTH').textContent="⏰ Time's up! Click 'Score Myself'.";return}dSec--;const d=document.getElementById('dTD'),f=document.getElementById('dTF');d.textContent=fmt(dSec);const p=((dTot-dSec)/dTot)*100;f.style.width=p+'%';d.className='etime';f.className='etfill';if(p>85){d.classList.add('d');f.classList.add('d')}else if(p>65){d.classList.add('w');f.classList.add('w')}const h=document.getElementById('dTH');if(p<15)h.textContent='🔵 Clarify & announce your framework';else if(p<30)h.textContent='🔵 Set up your structure';else if(p<70)h.textContent='🟡 Core analysis — go deep here';else if(p<88)h.textContent='🟠 Make your recommendation';else h.textContent='🔴 Land the plane! Summarize now.'},1e3)}
+}
+let pRat={};
+function finDeep(){
+  clearInterval(dTmr);dRun=false;pRat={};
+  const dims=['structure','words','pacing','confidence','conciseness'],labels=['Structure','Word Choice','Pacing','Confidence','Conciseness'];
+  document.getElementById('deepArea').innerHTML=`<div class="expanel"><h3>Rate Your Performance</h3><p class="sub">Be honest — this feeds your skill radar.</p><div>${dims.map((d,i)=>`<div class="rrow"><span class="rl">${labels[i]}</span><div class="rs">${[1,2,3,4,5].map(v=>`<div class="rstar" onclick="ratS('${d}',${v},this)">${v}</div>`).join('')}</div></div>`).join('')}</div><p style="margin-top:16px;font-weight:700">Reflection Notes:</p><textarea id="dRef" placeholder="What went well? #1 thing to improve?"></textarea><div class="bgrp"><button class="btn btn-gr" onclick="subDR()">Submit & Earn XP</button></div></div>`
+}
+function ratS(sk,v,el){pRat[sk]=v;el.parentElement.querySelectorAll('.rstar').forEach((s,i)=>s.classList.toggle('on',i<v))}
+function subDR(){
+  Object.keys(pRat).forEach(sk=>{const o=S.skills[sk]||1;S.skills[sk]=Math.max(1,Math.min(5,Math.round(((o*.4)+(pRat[sk]*.6))*10)/10))});
+  pRat={};cQuest('q3');const avg=Object.values(S.skills).reduce((a,b)=>a+b,0)/5,xp=30+Math.round(avg*4);addXP(xp,`Deep (${curDQ.cat})`);
+  document.getElementById('deepArea').innerHTML=`<div class="expanel" style="text-align:center"><div style="font-size:3rem;margin-bottom:6px">🎤</div><h3>Deep Practice Complete!</h3><div style="font-size:1.4rem;font-weight:800;color:var(--accent);margin:12px 0">+${xp} XP</div><p style="color:var(--dim)">Skill radar updated. Keep practicing daily!</p><div class="bgrp"><button class="btn btn-a" onclick="go('deep')">Another Question</button><button class="btn btn-g" onclick="go('dash')">Dashboard</button></div></div>`
+}
+
+// ─── HISTORY ───
+function renderHist(){const el=document.getElementById('histList');if(!S.hist.length){el.innerHTML='<p style="color:var(--dim);text-align:center;padding:40px">No sessions yet.</p>';return}el.innerHTML=S.hist.map(h=>{const cl=h.t.startsWith('Deep')?'var(--cyan)':h.t.includes('Phrase')?'var(--accent)':h.t.includes('Framework')?'var(--green)':'var(--orange)';return`<div class="hrow"><span class="hdate">${h.d}</span><span class="htype" style="background:${cl}15;color:${cl}">${h.t}</span><span style="flex:1;color:var(--dim);font-size:.82rem">${h.tm}</span><span style="font-weight:700;color:var(--accent)">+${h.xp} XP</span></div>`}).join('')}
+
+// ─── UTILS ───
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+// ─── INIT ───
+ui();
 </script>
 </body>
 </html>
