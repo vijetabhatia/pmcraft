@@ -194,6 +194,12 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
 
 
 
+/* ── DIFFICULTY TOGGLE ── */
+.diff-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:9px;padding:3px;margin-bottom:16px;width:fit-content}
+.diff-btn{padding:6px 16px;border:none;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s;background:transparent;color:var(--dim);font-family:inherit}
+.diff-btn.on{background:var(--accent);color:#fff}
+.diff-btn.locked{opacity:.4;cursor:not-allowed}
+
 
 @media(max-width:640px){.opts,.card-grid{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr 1fr}.topbar{padding:8px 14px}.pg{padding:20px 14px 60px}.feat-grid{grid-template-columns:1fr 1fr}}
 </style>
@@ -250,7 +256,6 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
     <canvas id="radarC" width="340" height="340"></canvas>
   </div>
   
-  
   <div class="stitle" style="margin-top:20px">Today's Quests</div>
   <div class="qcard" id="q1" onclick="go('drills')"><div class="qic" style="background:rgba(124,111,255,.12)">⚡</div><div class="qinfo"><h4>Phrase Mastery Drill</h4><p>5-question phrase quiz to sharpen vocabulary</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
   <div class="qcard" id="q2" onclick="go('drills')"><div class="qic" style="background:rgba(52,211,153,.12)">🧩</div><div class="qinfo"><h4>Framework Recall Drill</h4><p>Test SCOPE, DRIVE, STAR+, PULSE memory</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
@@ -264,7 +269,12 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
 <div class="pg" id="pg-drills">
   <div class="stitle">Quick-Fire Drills</div>
   <p style="color:var(--dim);margin-bottom:20px">Short exercises — 2-3 minutes each. Build muscle memory for frameworks, phrases, and word choice.</p>
-
+  <div class="diff-toggle" id="diffToggle">
+    <button class="diff-btn on" data-diff="easy" onclick="setDiff('easy',this)">Easy</button>
+    <button class="diff-btn" data-diff="medium" onclick="setDiff('medium',this)">Medium</button>
+    <button class="diff-btn" data-diff="hard" onclick="setDiff('hard',this)">Hard</button>
+  </div>
+  <p style="color:var(--dim);font-size:.8rem;margin-bottom:16px" id="diffHint">Easy: Core phrases and framework basics.</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
     <button class="btn btn-a" onclick="startDrill('phrase')">Phrase Mastery</button>
     <button class="btn btn-g" onclick="startDrill('framework')">Framework Recall</button>
@@ -635,7 +645,7 @@ function ui(){
   document.getElementById('ds3').textContent=S.drills;
   document.getElementById('ds4').textContent=S.total>0?Math.round((S.correct/S.total)*100)+'%':'—';
   ['q1','q2','q3','q4'].forEach(q=>{const e=document.getElementById(q);e&&(S.qToday.includes(q)?e.classList.add('done'):e.classList.remove('done'))});
-  drawRadar();renderHist()
+  drawRadar();renderHist();updateDiffLocks()
 }
 
 // ─── NAV ───
@@ -645,6 +655,20 @@ function go(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.r
 // ─── PHRASES COPY ───
 document.addEventListener('click',e=>{if(e.target.classList.contains('ph')){navigator.clipboard.writeText(e.target.textContent.replace(/[\u201C\u201D]/g,'"'));e.target.classList.add('copied');const t=e.target.textContent;e.target.textContent='Copied!';setTimeout(()=>{e.target.textContent=t;e.target.classList.remove('copied')},1000)}});
 
+// ─── DIFFICULTY ───
+let curDiff='easy';
+const diffHints={easy:'Easy: Core phrases and framework basics.',medium:'Medium: Nuanced phrasing and deeper framework knowledge. Unlocks at Level 3.',hard:'Hard: Expert-level scenarios and advanced judgment calls. Unlocks at Level 5.'};
+function setDiff(d,el){
+  const lvl=getLvl();
+  if(d==='medium'&&lvl<2){alert('Medium unlocks at Level 3. Keep practicing!');return}
+  if(d==='hard'&&lvl<4){alert('Hard unlocks at Level 5. Keep going!');return}
+  curDiff=d;document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+  document.getElementById('diffHint').textContent=diffHints[d]
+}
+function updateDiffLocks(){
+  const lvl=getLvl();const btns=document.querySelectorAll('.diff-btn');
+  btns.forEach(b=>{b.classList.remove('locked');if(b.dataset.diff==='medium'&&lvl<2)b.classList.add('locked');if(b.dataset.diff==='hard'&&lvl<4)b.classList.add('locked')})
+}
 
 // ─── RADAR ───
 function drawRadar(){
@@ -670,8 +694,24 @@ const PH_E=[
   {q:'Explain why you chose one option:',c:'"Given the constraints, I\'d prioritize X over Y because..."',w:['"I just think X is better."','"Y is fine too, but X okay."','"I would just go with X."']},
   {q:'Frame a risk:',c:'"The risk I\'d be most concerned about is..."',w:['"I guess there could be issues."','"There are obviously some risks."','"It might not work, basically."']},
 ];
-
-
+const PH_M=[
+  {q:'Acknowledge a constraint while proposing a creative workaround:',c:'"Given that constraint, here\'s how I\'d adapt my approach..."',w:['"Well, I guess we can\'t do that then."','"That makes it basically impossible."','"We\'d just have to accept the limitation."']},
+  {q:'Disagree with the interviewer respectfully:',c:'"I see that perspective. I\'d push back slightly because..."',w:['"No, I don\'t think that\'s right."','"I disagree."','"That doesn\'t really make sense to me."']},
+  {q:'Steelman the opposing argument:',c:'"The strongest counterargument to my recommendation is..."',w:['"There\'s no real downside."','"I can\'t think of why anyone would disagree."','"It\'s obviously the right call."']},
+  {q:'Pivot when you realize your approach is wrong:',c:'"Actually, let me revise my thinking — I think the stronger angle is..."',w:['"Wait, never mind, I was wrong."','"Let me start over completely."','"Hmm, I\'m confused now."']},
+  {q:'Set up a two-sided analysis:',c:'"There\'s a tension between X and Y. Let me unpack both sides."',w:['"There are good things and bad things."','"It\'s complicated."','"Let me just list some thoughts."']},
+  {q:'Quantify your intuition:',c:'"My rough estimate is [X], based on [assumptions]. Let me walk through the math."',w:['"I think it\'s probably a lot."','"It\'s hard to put a number on it."','"I\'d guess it\'s big?"']},
+  {q:'Bridge from a behavioral story to a PM principle:',c:'"This experience reinforced my belief that [PM principle]."',w:['"So yeah, that happened."','"I learned a lot."','"It was a good experience overall."']},
+  {q:'Demonstrate customer empathy in a product answer:',c:'"When I put myself in the user\'s shoes at this moment, the core frustration is..."',w:['"Users don\'t like it."','"People would probably want something better."','"The UX is bad."']},
+];
+const PH_H=[
+  {q:'Navigate ambiguity when the interviewer gives an intentionally vague prompt:',c:'"Before diving in, let me define how I\'m interpreting the problem space, and you can redirect me."',w:['"Can you clarify what you mean?"','"I\'m not sure what you\'re asking."','"That\'s pretty vague."']},
+  {q:'Present a controversial recommendation with nuance:',c:'"This will be an unpopular recommendation, but I believe it\'s right because... and here\'s how I\'d manage the pushback."',w:['"I know this is wrong but..."','"Nobody will like this, but whatever."','"This might not be great."']},
+  {q:'Recover when you\'ve been going down the wrong path for 2 minutes:',c:'"I want to pause and course-correct. I think the more valuable angle is actually... Let me redirect."',w:['"Sorry, that was all wrong."','"Forget everything I just said."','"I messed that up, let me start over."']},
+  {q:'Layer multiple frameworks in a single answer:',c:'"I\'ll use SCOPE to identify the opportunity, then layer in a PULSE analysis for the success metrics."',w:['"I\'ll use all the frameworks."','"Let me try everything."','"I know lots of frameworks."']},
+  {q:'Handle the "what else?" follow-up with depth:',c:'"Great question. Beyond what I covered, there\'s a second-order effect worth exploring..."',w:['"That\'s all I can think of."','"I think I covered everything."','"Nothing else comes to mind."']},
+  {q:'Close a 10-minute answer with executive presence:',c:'"To bring this full circle: my recommendation is X, supported by [3 reasons], with [key risk] mitigated by [approach]."',w:['"So yeah, that\'s what I think."','"I hope that was good enough."','"Does that answer your question?"']},
+];
 
 const FW_E=[
   {q:'In SCOPE, what does "C" stand for?',c:'Customers',w:['Context','Constraints','Criteria']},
@@ -685,8 +725,23 @@ const FW_E=[
   {q:'When to check in during a long answer?',c:'Every ~2 minutes',w:['Only at the end','Every 30 seconds','Only if interrupted']},
   {q:'DRIVE: what\'s unique about "Identify Options"?',c:'Always include "do nothing"',w:['Only list 2 options','Skip if obvious','Focus only on best']},
 ];
-
-
+const FW_M=[
+  {q:'In SCOPE, why pick ONE user segment?',c:'Depth > breadth — focused solutions are more credible',w:['Interviewers only want one answer','Other segments don\'t matter','It saves time']},
+  {q:'STAR+: why say "I" instead of "we"?',c:'PMs are evaluated on personal contribution and ownership',w:['It sounds more confident','Teams don\'t matter in interviews','The interviewer told you to']},
+  {q:'PULSE: why pair north-star with guardrails?',c:'Prevents gaming — optimizing one metric can harm others',w:['It looks more thorough','Interviewers expect multiple metrics','There\'s no single good metric']},
+  {q:'DRIVE: why include "do nothing" as an option?',c:'Shows strategic judgment — action isn\'t always the right call',w:['It fills out the framework','Interviewers test if you say no','It\'s always the safest choice']},
+  {q:'BUILD: why define success metrics at the END?',c:'Metrics should measure the specific solution, not generic goals',w:['It\'s just the framework order','You don\'t know metrics until you build','Metrics are less important']},
+  {q:'In SCOPE, what makes "Evaluate" strong?',c:'Naming specific trade-offs and risks, not just metrics',w:['Listing many KPIs','Saying the feature will succeed','Asking the interviewer what to measure']},
+  {q:'What\'s the ideal time for STAR+ Situation?',c:'~20 seconds — just enough context, no more',w:['1-2 minutes of background','As long as needed','5 seconds']},
+  {q:'Why "headline first" instead of building up?',c:'Gives interviewer a map; they follow logic as evidence',w:['It\'s faster','Building suspense is bad','The interviewer is impatient']},
+];
+const FW_H=[
+  {q:'When should you BREAK a framework and go freeform?',c:'When the interviewer\'s follow-up signals they want depth on a specific tangent',w:['Never — always follow the framework','When you forget the next step','When you run out of time']},
+  {q:'How do you handle a question that spans TWO frameworks?',c:'Acknowledge the overlap, pick a primary framework, and borrow elements from the second',w:['Use both frameworks completely','Pick one and ignore the other','Ask the interviewer which to use']},
+  {q:'STAR+ at senior level: what changes?',c:'Emphasize strategic decisions, cross-functional influence, and business impact over individual execution',w:['Stories should be longer','Use more technical detail','Focus on your direct reports']},
+  {q:'When PULSE falls short for a 2-sided marketplace:',c:'Run PULSE separately for supply and demand sides, then identify tension metrics between them',w:['Just pick the buyer side','PULSE doesn\'t work for marketplaces','Combine both sides into one funnel']},
+  {q:'SCOPE for a product with no clear competitors:',c:'Reframe "Situation" around adjacent behaviors and substitutes users currently rely on',w:['Skip the situation step','Say there are no competitors','Focus only on internal data']},
+];
 
 const SW_E=[
   {w:'"I think maybe we could sort of look into this."',s:'"My recommendation is to investigate this."',x:['"We should basically look into it."','"I would just check it out."','"Might be worth exploring, I guess."']},
@@ -698,17 +753,26 @@ const SW_E=[
   {w:'"I think the metric would go up."',s:'"I\'d expect a [X%] lift in [metric] based on [reasoning]."',x:['"The numbers would be good."','"It would probably improve things."','"Metrics would obviously improve."']},
   {w:'"We need to make it better."',s:'"The specific improvement I\'d prioritize is [X] because it addresses [pain point]."',x:['"We should just improve the UX."','"It basically needs work."','"Let\'s make it more user-friendly."']},
 ];
-
-
+const SW_M=[
+  {w:'"There are pros and cons to both approaches."',s:'"The key trade-off is [X vs. Y]. I\'d lean toward [X] because [specific reason]."',x:['"Both are kind of good."','"It depends on the situation."','"Either could work, honestly."']},
+  {w:'"We should probably do some research first."',s:'"I\'d validate this hypothesis with [specific method] — targeting [metric] within [timeframe]."',x:['"Let\'s just gather some data."','"We need more information."','"Research would be helpful."']},
+  {w:'"The team didn\'t agree with my approach."',s:'"I encountered resistance from [team]. I addressed it by [specific action] which led to [outcome]."',x:['"People didn\'t like my idea."','"There was some pushback."','"The team was difficult."']},
+  {w:'"It didn\'t work out as planned."',s:'"The outcome fell short of our [X] target by [Y%]. The root cause was [specific reason], and I adjusted by [action]."',x:['"It failed."','"Things didn\'t go well."','"We missed our goals."']},
+];
+const SW_H=[
+  {w:'"I\'d build an MVP and see what happens."',s:'"I\'d design a hypothesis-driven experiment: test [variable] with [cohort], measure [metric], with a [X]-week decision point."',x:['"Let\'s ship something and learn."','"We should just try it."','"Build fast, fail fast."']},
+  {w:'"This would be good for the business."',s:'"This drives [X metric] which ladders up to [business objective], with an estimated [Y] impact based on [comparable data]."',x:['"Revenue would increase."','"It helps the company."','"The business case is strong."']},
+  {w:'"I prioritized based on impact."',s:'"I evaluated each option against three criteria: user impact, strategic alignment, and implementation cost. [X] scored highest because [specific reasons]."',x:['"I picked the most impactful one."','"Impact was the main factor."','"I went with the biggest opportunity."']},
+];
 
 function getDrillPool(type){
-  if(type==='phrase')return PH_E;
-  if(type==='framework')return FW_E;
-  return SW_E;
+  if(type==='phrase')return curDiff==='hard'?[...PH_E,...PH_M,...PH_H]:curDiff==='medium'?[...PH_E,...PH_M]:[...PH_E];
+  if(type==='framework')return curDiff==='hard'?[...FW_E,...FW_M,...FW_H]:curDiff==='medium'?[...FW_E,...FW_M]:[...FW_E];
+  return curDiff==='hard'?[...SW_E,...SW_M,...SW_H]:curDiff==='medium'?[...SW_E,...SW_M]:[...SW_E];
 }
 
 let cDrill=null,dIdx=0,dScore=0,dTotal=0,dType='';
-function startDrill(type){dType=type;dIdx=0;dScore=0;const pool=getDrillPool(type);dTotal=Math.min(pool.length,5);cDrill=shuf(pool).slice(0,dTotal);renderDQ()}
+function startDrill(type){dType=type;dIdx=0;dScore=0;const pool=getDrillPool(type);dTotal=Math.min(pool.length,curDiff==='hard'?7:curDiff==='medium'?6:5);cDrill=shuf(pool).slice(0,dTotal);renderDQ()}
 function renderDQ(){
   const a=document.getElementById('drillArea');
   if(dIdx>=cDrill.length){finishDrill();return}
