@@ -192,7 +192,32 @@ a{color:var(--cyan);text-decoration:none}
 textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:12px;color:var(--text);font-family:inherit;font-size:.9rem;line-height:1.5;resize:vertical;margin:9px 0}textarea:focus{outline:none;border-color:var(--accent)}
 .stitle{font-size:1.2rem;font-weight:800;margin-bottom:14px}
 
+/* ── LANDING ── */
+.landing{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px;background:linear-gradient(160deg,#12082e 0%,#0c0e16 40%,#081a2d 100%);position:relative;overflow:hidden}
+.landing::before{content:'';position:absolute;width:700px;height:700px;background:radial-gradient(circle,rgba(124,111,255,.1) 0%,transparent 70%);top:-250px;right:-150px}
+.landing::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(52,211,153,.06) 0%,transparent 70%);bottom:-150px;left:-100px}
+.landing .brand{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.15;margin-bottom:14px;background:linear-gradient(135deg,#fff 0%,#c9c4ff 40%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative;z-index:1}
+.landing .sub{font-size:1.15rem;color:var(--dim);max-width:560px;margin-bottom:36px;position:relative;z-index:1}
+.landing .tagline{display:inline-block;padding:6px 18px;border-radius:20px;background:rgba(124,111,255,.12);color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;border:1px solid rgba(124,111,255,.2);position:relative;z-index:1}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;max-width:700px;margin:0 auto 40px;position:relative;z-index:1}
+.feat-card{background:rgba(21,24,35,.7);border:1px solid var(--border);border-radius:14px;padding:20px;text-align:center;backdrop-filter:blur(8px)}
+.feat-card .fi{font-size:1.8rem;margin-bottom:8px}
+.feat-card h4{font-size:.92rem;margin-bottom:4px}
+.feat-card p{font-size:.78rem;color:var(--dim)}
+.cta-btn{padding:14px 40px;border-radius:14px;border:none;font-size:1.05rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--accent),#22d3ee);color:#fff;transition:all .3s;position:relative;z-index:1;box-shadow:0 4px 24px rgba(124,111,255,.3)}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(124,111,255,.4)}
+.hidden{display:none!important}
 
+/* ── STREAK CALENDAR ── */
+.cal-wrap{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.cal-cell{aspect-ratio:1;border-radius:4px;background:var(--surface2);position:relative}
+.cal-cell.active{background:rgba(124,111,255,.3)}
+.cal-cell.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.cal-cell.l1{background:rgba(124,111,255,.2)}.cal-cell.l2{background:rgba(124,111,255,.35)}
+.cal-cell.l3{background:rgba(124,111,255,.55)}.cal-cell.l4{background:var(--accent)}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-days span{text-align:center;font-size:.65rem;color:var(--dim);font-weight:600}
 
 /* ── DIFFICULTY TOGGLE ── */
 .diff-toggle{display:flex;gap:4px;background:var(--surface2);border-radius:9px;padding:3px;margin-bottom:16px;width:fit-content}
@@ -200,14 +225,33 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
 .diff-btn.on{background:var(--accent);color:#fff}
 .diff-btn.locked{opacity:.4;cursor:not-allowed}
 
+/* ── EXPORT ── */
+.export-card{background:linear-gradient(135deg,rgba(124,111,255,.08),rgba(52,211,153,.04));border:1px solid rgba(124,111,255,.15);border-radius:14px;padding:22px;margin-bottom:20px;text-align:center}
 
 @media(max-width:640px){.opts,.card-grid{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr 1fr}.topbar{padding:8px 14px}.pg{padding:20px 14px 60px}.feat-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 
+<!-- ═══ LANDING PAGE ═══ -->
+<div class="landing" id="landingPage">
+  <div class="tagline">Free & Open Source</div>
+  <div class="brand">PMCraft</div>
+  <p class="sub">Craft your communication. Master PM interview delivery with battle-tested frameworks, daily drills, and gamified progress tracking.</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="fi">🧩</div><h4>5 Frameworks</h4><p>SCOPE, BUILD, DRIVE, PULSE, STAR+</p></div>
+    <div class="feat-card"><div class="fi">⚡</div><h4>60+ Drills</h4><p>Phrase, framework recall, word swap</p></div>
+    <div class="feat-card"><div class="fi">🎤</div><h4>Timed Mocks</h4><p>Product, strategy, behavioral</p></div>
+    <div class="feat-card"><div class="fi">📊</div><h4>XP & Levels</h4><p>Streaks, radar chart, 9 levels</p></div>
+    <div class="feat-card"><div class="fi">🏢</div><h4>5 Company Guides</h4><p>Meta, Google, Amazon, MS, Apple</p></div>
+    <div class="feat-card"><div class="fi">📅</div><h4>30-Day Calendar</h4><p>Track your consistency streak</p></div>
+  </div>
+  <button class="cta-btn" onclick="enterApp()">Start Training</button>
+  <p style="color:var(--dim);font-size:.78rem;margin-top:14px;position:relative;z-index:1">No account needed. Progress saves in your browser.</p>
+</div>
+
 <!-- ═══ APP WRAPPER ═══ -->
-<div id="appWrapper">
+<div id="appWrapper" class="hidden">
 
 <!-- ═══ TOPBAR ═══ -->
 <div class="topbar">
@@ -255,7 +299,32 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
     <p style="color:var(--dim);font-size:.85rem;margin-bottom:14px">Your growth across 5 PM communication dimensions. Updates via Deep Practice self-ratings.</p>
     <canvas id="radarC" width="340" height="340"></canvas>
   </div>
-  
+  <!-- Streak Calendar -->
+  <div class="cal-wrap">
+    <h3 style="display:flex;justify-content:space-between;align-items:center">
+      <span>30-Day Streak Calendar</span>
+      <span style="font-size:.78rem;color:var(--dim);font-weight:400" id="calMonth"></span>
+    </h3>
+    <div class="cal-days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:10px;font-size:.75rem;color:var(--dim)">
+      <span>Less</span>
+      <div style="width:14px;height:14px;border-radius:3px;background:var(--surface2)"></div>
+      <div style="width:14px;height:14px;border-radius:3px;background:rgba(124,111,255,.2)"></div>
+      <div style="width:14px;height:14px;border-radius:3px;background:rgba(124,111,255,.4)"></div>
+      <div style="width:14px;height:14px;border-radius:3px;background:var(--accent)"></div>
+      <span>More</span>
+    </div>
+  </div>
+
+  <!-- Progress Export -->
+  <div class="export-card">
+    <h3 style="margin-bottom:8px">Share Your Progress</h3>
+    <p style="color:var(--dim);font-size:.85rem;margin-bottom:14px">Download a stats card to share on LinkedIn or with your study group.</p>
+    <button class="btn btn-a" onclick="exportStats()">Download Stats Card</button>
+    <button class="btn btn-g" style="margin-left:8px" onclick="resetProgress()">Reset Progress</button>
+  </div>
+
   <div class="stitle" style="margin-top:20px">Today's Quests</div>
   <div class="qcard" id="q1" onclick="go('drills')"><div class="qic" style="background:rgba(124,111,255,.12)">⚡</div><div class="qinfo"><h4>Phrase Mastery Drill</h4><p>5-question phrase quiz to sharpen vocabulary</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
   <div class="qcard" id="q2" onclick="go('drills')"><div class="qic" style="background:rgba(52,211,153,.12)">🧩</div><div class="qinfo"><h4>Framework Recall Drill</h4><p>Test SCOPE, DRIVE, STAR+, PULSE memory</p></div><div class="qxp">+30 XP</div><div class="qchk"></div></div>
@@ -621,18 +690,20 @@ textarea{width:100%;min-height:90px;background:var(--surface2);border:1px solid 
 <!-- ══════════════════════════════════════════ -->
 <script>
 // ─── LANDING ───
+function enterApp(){document.getElementById('landingPage').classList.add('hidden');document.getElementById('appWrapper').classList.remove('hidden');ui()}
 // Auto-enter if returning user
+if(localStorage.getItem('pmMC')){document.getElementById('landingPage').classList.add('hidden');document.getElementById('appWrapper').classList.remove('hidden')}
 
 // ─── GAME STATE ───
 const LVLS=[{n:"Novice",x:0},{n:"Structured Thinker",x:100},{n:"Framework Builder",x:250},{n:"Phrase Crafter",x:500},{n:"Signal Sender",x:800},{n:"Mock Master",x:1200},{n:"Interview Ready",x:1800},{n:"PM Communicator",x:2500},{n:"Interview Legend",x:3500}];
 let S=load();
-function def(){return{xp:0,streak:0,lastDate:null,drills:0,correct:0,total:0,skills:{structure:1,words:1,pacing:1,confidence:1,conciseness:1},hist:[],qToday:[]}}
-function load(){try{const s=JSON.parse(localStorage.getItem('pmMC'));if(s&&s.xp!==undefined){const t=new Date().toDateString();if(s.lastDate!==t){if(s.lastDate!==new Date(Date.now()-864e5).toDateString())s.streak=0;s.qToday=[]}return s}}catch(e){}return def()}
+function def(){return{xp:0,streak:0,lastDate:null,drills:0,correct:0,total:0,skills:{structure:1,words:1,pacing:1,confidence:1,conciseness:1},hist:[],qToday:[],calDays:{}}}
+function load(){try{const s=JSON.parse(localStorage.getItem('pmMC'));if(s&&s.xp!==undefined){if(!s.calDays)s.calDays={};const t=new Date().toDateString();if(s.lastDate!==t){if(s.lastDate!==new Date(Date.now()-864e5).toDateString())s.streak=0;s.qToday=[]}return s}}catch(e){}return def()}
 function save(){localStorage.setItem('pmMC',JSON.stringify(S))}
 function getLvl(){let l=0;for(let i=LVLS.length-1;i>=0;i--)if(S.xp>=LVLS[i].x){l=i;break}return l}
 function nxtXP(){const l=getLvl();return l>=LVLS.length-1?S.xp:LVLS[l+1].x}
 function curXP(){return LVLS[getLvl()].x}
-function addXP(amt,src){const ol=getLvl();S.xp+=amt;const t=new Date().toDateString();if(S.lastDate!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.lastDate===y||!S.lastDate?S.streak+1:1;S.lastDate=t}S.drills++;S.hist.unshift({d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),t:src,xp:amt,tm:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});if(S.hist.length>50)S.hist=S.hist.slice(0,50);save();ui();if(getLvl()>ol)setTimeout(()=>{document.getElementById('lvUpT').textContent=`Level ${getLvl()+1}!`;document.getElementById('lvUpS').textContent=`New title: "${LVLS[getLvl()].n}"`;document.getElementById('lvUp').classList.add('on')},500)}
+function addXP(amt,src){const ol=getLvl();S.xp+=amt;const t=new Date().toDateString();const dk=new Date().toISOString().slice(0,10);S.calDays[dk]=(S.calDays[dk]||0)+amt;if(S.lastDate!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.lastDate===y||!S.lastDate?S.streak+1:1;S.lastDate=t}S.drills++;S.hist.unshift({d:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),t:src,xp:amt,tm:new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})});if(S.hist.length>50)S.hist=S.hist.slice(0,50);save();ui();if(getLvl()>ol)setTimeout(()=>{document.getElementById('lvUpT').textContent=`Level ${getLvl()+1}!`;document.getElementById('lvUpS').textContent=`New title: "${LVLS[getLvl()].n}"`;document.getElementById('lvUp').classList.add('on')},500)}
 function cQuest(q){if(!S.qToday.includes(q)){S.qToday.push(q);save();ui()}}
 function ui(){
   document.getElementById('sCount').textContent=S.streak;
@@ -645,7 +716,7 @@ function ui(){
   document.getElementById('ds3').textContent=S.drills;
   document.getElementById('ds4').textContent=S.total>0?Math.round((S.correct/S.total)*100)+'%':'—';
   ['q1','q2','q3','q4'].forEach(q=>{const e=document.getElementById(q);e&&(S.qToday.includes(q)?e.classList.add('done'):e.classList.remove('done'))});
-  drawRadar();renderHist();updateDiffLocks()
+  drawRadar();drawCal();renderHist();updateDiffLocks()
 }
 
 // ─── NAV ───
@@ -654,6 +725,69 @@ function go(p){document.querySelectorAll('.nav button').forEach(b=>b.classList.r
 
 // ─── PHRASES COPY ───
 document.addEventListener('click',e=>{if(e.target.classList.contains('ph')){navigator.clipboard.writeText(e.target.textContent.replace(/[\u201C\u201D]/g,'"'));e.target.classList.add('copied');const t=e.target.textContent;e.target.textContent='Copied!';setTimeout(()=>{e.target.textContent=t;e.target.classList.remove('copied')},1000)}});
+
+// ─── STREAK CALENDAR ───
+function drawCal(){
+  const grid=document.getElementById('calGrid');if(!grid)return;
+  const today=new Date();const mLabel=document.getElementById('calMonth');
+  mLabel.textContent=today.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  // Build 35 days (5 weeks) ending today
+  grid.innerHTML='';
+  const endDate=new Date(today);endDate.setHours(0,0,0,0);
+  const startDate=new Date(endDate);startDate.setDate(startDate.getDate()-34);
+  // Pad to start on Monday
+  const startDay=startDate.getDay()||7;
+  const padStart=new Date(startDate);padStart.setDate(padStart.getDate()-(startDay-1));
+  for(let d=new Date(padStart);d<=endDate;d.setDate(d.getDate()+1)){
+    const dk=d.toISOString().slice(0,10);
+    const xp=S.calDays[dk]||0;
+    const isToday=d.toDateString()===today.toDateString();
+    let cls='cal-cell';
+    if(xp>0)cls+=' l'+(xp>=100?4:xp>=60?3:xp>=30?2:1);
+    if(isToday)cls+=' today';
+    const cell=document.createElement('div');cell.className=cls;
+    cell.title=`${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}: ${xp} XP`;
+    grid.appendChild(cell);
+  }
+}
+
+// ─── EXPORT STATS ───
+function exportStats(){
+  const cv=document.createElement('canvas');cv.width=600;cv.height=340;
+  const c=cv.getContext('2d');
+  // Background
+  c.fillStyle='#0c0e16';c.fillRect(0,0,600,340);
+  c.fillStyle='#151823';c.beginPath();c.roundRect(16,16,568,308,16);c.fill();
+  // Title
+  c.font='bold 24px "Segoe UI",system-ui';c.fillStyle='#e8e6ef';c.fillText('PMCraft Progress',32,56);
+  // Stats
+  const stats=[
+    {l:'XP',v:S.xp,col:'#7c6fff'},{l:'Level',v:getLvl()+1,col:'#22d3ee'},
+    {l:'Streak',v:S.streak+'d',col:'#fbbf24'},{l:'Drills',v:S.drills,col:'#34d399'},
+    {l:'Accuracy',v:S.total>0?Math.round(S.correct/S.total*100)+'%':'—',col:'#fb923c'}
+  ];
+  stats.forEach((s,i)=>{
+    const x=32+i*110;
+    c.font='bold 28px "Segoe UI",system-ui';c.fillStyle=s.col;c.fillText(s.v,x,108);
+    c.font='600 11px "Segoe UI",system-ui';c.fillStyle='#8b8a97';c.fillText(s.l,x,124);
+  });
+  // Skill bars
+  const skills=[{n:'Structure',k:'structure'},{n:'Words',k:'words'},{n:'Pacing',k:'pacing'},{n:'Confidence',k:'confidence'},{n:'Conciseness',k:'conciseness'}];
+  skills.forEach((s,i)=>{
+    const y=156+i*28;
+    c.font='600 12px "Segoe UI",system-ui';c.fillStyle='#e8e6ef';c.fillText(s.n,32,y+12);
+    c.fillStyle='#272c3f';c.beginPath();c.roundRect(130,y,340,14,4);c.fill();
+    c.fillStyle='#7c6fff';c.beginPath();c.roundRect(130,y,340*(S.skills[s.k]/5),14,4);c.fill();
+    c.font='bold 11px "Segoe UI",system-ui';c.fillStyle='#7c6fff';c.fillText(S.skills[s.k]+'/5',480,y+12);
+  });
+  // Footer
+  c.font='600 10px "Segoe UI",system-ui';c.fillStyle='#8b8a97';
+  c.fillText('PMCraft — PM Interview Communication Trainer',32,310);
+  c.fillText(new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}),420,310);
+  // Download
+  const link=document.createElement('a');link.download='pmcraft-progress.png';link.href=cv.toDataURL();link.click();
+}
+function resetProgress(){if(confirm('Reset all progress? This cannot be undone.')){localStorage.removeItem('pmMC');S=def();save();ui()}}
 
 // ─── DIFFICULTY ───
 let curDiff='easy';
