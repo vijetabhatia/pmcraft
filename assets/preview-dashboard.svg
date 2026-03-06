@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#0c0e16"/>
+  <!-- Topbar -->
+  <rect width="800" height="42" fill="#151823"/>
+  <line x1="0" y1="42" x2="800" y2="42" stroke="#2a2e42"/>
+  <text x="20" y="27" font-family="Segoe UI,system-ui,sans-serif" font-size="13" font-weight="800" fill="#7c6fff">PM Masterclass</text>
+  <rect x="140" y="13" width="90" height="22" rx="11" fill="#fbbf24" fill-opacity="0.1" stroke="#fbbf24" stroke-opacity="0.2"/>
+  <text x="158" y="28" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#fbbf24">&#x1F525; 12 day streak</text>
+  <rect x="620" y="13" width="60" height="22" rx="11" fill="#7c6fff"/>
+  <text x="650" y="28" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="700" fill="#fff">Level 4</text>
+  <text x="695" y="28" font-family="Segoe UI,system-ui,sans-serif" font-size="10" fill="#8b8a97">245/500 XP</text>
+  <rect x="760" y="20" width="30" height="4" rx="2" fill="#272c3f"/>
+  <rect x="760" y="20" width="15" height="4" rx="2" fill="#7c6fff"/>
+  <!-- Nav -->
+  <rect y="42" width="800" height="36" fill="#151823"/>
+  <line x1="0" y1="78" x2="800" y2="78" stroke="#2a2e42"/>
+  <rect x="14" y="49" width="80" height="24" rx="6" fill="#7c6fff"/>
+  <text x="54" y="65" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#fff">Dashboard</text>
+  <text x="118" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Daily Drills</text>
+  <text x="206" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Deep Practice</text>
+  <line x1="290" y1="52" x2="290" y2="72" stroke="#2a2e42"/>
+  <text x="310" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Foundations</text>
+  <text x="393" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Product Sense</text>
+  <text x="486" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Strategy</text>
+  <text x="550" y="65" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="600" fill="#8b8a97">Behavioral</text>
+  <!-- Stats Grid -->
+  <g transform="translate(30,95)">
+    <rect width="160" height="72" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <text x="80" y="35" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="26" font-weight="800" fill="#fbbf24">12</text>
+    <text x="80" y="55" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97" letter-spacing="1" text-transform="uppercase">DAY STREAK</text>
+  </g>
+  <g transform="translate(205,95)">
+    <rect width="160" height="72" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <text x="80" y="35" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="26" font-weight="800" fill="#7c6fff">745</text>
+    <text x="80" y="55" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97" letter-spacing="1">TOTAL XP</text>
+  </g>
+  <g transform="translate(380,95)">
+    <rect width="160" height="72" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <text x="80" y="35" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="26" font-weight="800" fill="#34d399">28</text>
+    <text x="80" y="55" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97" letter-spacing="1">DRILLS DONE</text>
+  </g>
+  <g transform="translate(555,95)">
+    <rect width="160" height="72" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <text x="80" y="35" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="26" font-weight="800" fill="#22d3ee">78%</text>
+    <text x="80" y="55" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97" letter-spacing="1">ACCURACY</text>
+  </g>
+  <!-- Radar Chart (simplified) -->
+  <g transform="translate(30,185)">
+    <rect width="340" height="280" rx="12" fill="#151823" stroke="#2a2e42"/>
+    <text x="20" y="28" font-family="Segoe UI,system-ui,sans-serif" font-size="13" font-weight="700" fill="#e8e6ef">Skill Radar</text>
+    <!-- Pentagon grid -->
+    <g transform="translate(170,160)">
+      <polygon points="0,-90 85.6,-27.8 52.9,72.8 -52.9,72.8 -85.6,-27.8" fill="none" stroke="#2a2e42" stroke-width="0.8"/>
+      <polygon points="0,-60 57,-18.5 35.3,48.5 -35.3,48.5 -57,-18.5" fill="none" stroke="#2a2e42" stroke-width="0.8"/>
+      <polygon points="0,-30 28.5,-9.3 17.6,24.3 -17.6,24.3 -28.5,-9.3" fill="none" stroke="#2a2e42" stroke-width="0.8"/>
+      <!-- Data -->
+      <polygon points="0,-72 60,-16.7 21.2,58.2 -42.3,29.2 -51.4,-22.2" fill="#7c6fff" fill-opacity="0.2" stroke="#7c6fff" stroke-width="2"/>
+      <circle cx="0" cy="-72" r="4" fill="#7c6fff" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="60" cy="-16.7" r="4" fill="#7c6fff" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="21.2" cy="58.2" r="4" fill="#7c6fff" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="-42.3" cy="29.2" r="4" fill="#7c6fff" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="-51.4" cy="-22.2" r="4" fill="#7c6fff" stroke="#fff" stroke-width="1.5"/>
+      <!-- Labels -->
+      <text x="0" y="-100" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="600" fill="#e8e6ef">Structure</text>
+      <text x="100" y="-20" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="600" fill="#e8e6ef">Word Choice</text>
+      <text x="68" y="90" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="600" fill="#e8e6ef">Pacing</text>
+      <text x="-68" y="90" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="600" fill="#e8e6ef">Confidence</text>
+      <text x="-100" y="-20" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="600" fill="#e8e6ef">Conciseness</text>
+    </g>
+  </g>
+  <!-- Quests -->
+  <g transform="translate(390,185)">
+    <rect width="380" height="280" rx="12" fill="none"/>
+    <text x="0" y="16" font-family="Segoe UI,system-ui,sans-serif" font-size="14" font-weight="800" fill="#e8e6ef">Today's Quests</text>
+    <!-- Quest 1 -->
+    <rect y="30" width="370" height="52" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <rect x="12" y="42" width="32" height="32" rx="8" fill="#7c6fff" fill-opacity="0.12"/>
+    <text x="28" y="64" text-anchor="middle" font-size="14">&#x26A1;</text>
+    <text x="56" y="55" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">Phrase Mastery Drill</text>
+    <text x="56" y="70" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">5-question phrase quiz</text>
+    <rect x="290" y="48" width="50" height="20" rx="10" fill="#7c6fff" fill-opacity="0.15" stroke="#7c6fff" stroke-opacity="0.2"/>
+    <text x="315" y="62" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="700" fill="#7c6fff">+30 XP</text>
+    <!-- Quest 2 -->
+    <rect y="92" width="370" height="52" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <rect x="12" y="104" width="32" height="32" rx="8" fill="#34d399" fill-opacity="0.12"/>
+    <text x="28" y="126" text-anchor="middle" font-size="14">&#x1F9E9;</text>
+    <text x="56" y="117" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">Framework Recall Drill</text>
+    <text x="56" y="132" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Test SCOPE, DRIVE, STAR+ memory</text>
+    <rect x="290" y="110" width="50" height="20" rx="10" fill="#7c6fff" fill-opacity="0.15" stroke="#7c6fff" stroke-opacity="0.2"/>
+    <text x="315" y="124" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="700" fill="#7c6fff">+30 XP</text>
+    <!-- Quest 3 (completed) -->
+    <rect y="154" width="370" height="52" rx="10" fill="#151823" stroke="#2a2e42" opacity="0.45"/>
+    <rect x="12" y="166" width="32" height="32" rx="8" fill="#22d3ee" fill-opacity="0.12"/>
+    <text x="28" y="188" text-anchor="middle" font-size="14">&#x1F3A4;</text>
+    <text x="56" y="179" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">Deep Practice: Timed Mock</text>
+    <text x="56" y="194" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Answer one full PM question</text>
+    <circle cx="352" cy="180" r="10" fill="#34d399"/>
+    <text x="352" y="184" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="10" font-weight="700" fill="#000">&#x2713;</text>
+    <!-- Quest 4 -->
+    <rect y="216" width="370" height="52" rx="10" fill="#151823" stroke="#2a2e42"/>
+    <rect x="12" y="228" width="32" height="32" rx="8" fill="#f472b6" fill-opacity="0.12"/>
+    <text x="28" y="250" text-anchor="middle" font-size="14">&#x1F504;</text>
+    <text x="56" y="241" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">Word Swap Drill</text>
+    <text x="56" y="256" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Replace weak phrases with power phrases</text>
+    <rect x="290" y="234" width="50" height="20" rx="10" fill="#7c6fff" fill-opacity="0.15" stroke="#7c6fff" stroke-opacity="0.2"/>
+    <text x="315" y="248" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" font-weight="700" fill="#7c6fff">+30 XP</text>
+  </g>
+</svg>

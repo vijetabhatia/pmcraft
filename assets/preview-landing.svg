@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500">
+      <stop offset="0%" stop-color="#12082e"/>
+      <stop offset="40%" stop-color="#0c0e16"/>
+      <stop offset="100%" stop-color="#081a2d"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="200" y2="0">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="40%" stop-color="#c9c4ff"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="btn" x1="0" y1="0" x2="160" y2="0">
+      <stop offset="0%" stop-color="#7c6fff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <!-- Glow -->
+  <circle cx="600" cy="80" r="200" fill="#7c6fff" opacity="0.06"/>
+  <circle cx="200" cy="420" r="150" fill="#34d399" opacity="0.04"/>
+  <!-- Tag -->
+  <rect x="310" y="110" width="180" height="28" rx="14" fill="#7c6fff" opacity="0.12" stroke="#7c6fff" stroke-opacity="0.2"/>
+  <text x="400" y="129" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#7c6fff" letter-spacing="1">FREE &amp; OPEN SOURCE</text>
+  <!-- Brand -->
+  <text x="400" y="190" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="48" font-weight="900" fill="url(#brand)">PMCraft</text>
+  <!-- Subtitle -->
+  <text x="400" y="225" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="14" fill="#8b8a97">Craft your communication. Master PM interview delivery with</text>
+  <text x="400" y="245" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="14" fill="#8b8a97">battle-tested frameworks, daily drills, and gamified progress tracking.</text>
+  <!-- Feature cards -->
+  <g transform="translate(95,270)">
+    <rect width="120" height="80" rx="12" fill="#151823" fill-opacity="0.7" stroke="#2a2e42"/>
+    <text x="60" y="32" text-anchor="middle" font-size="22">&#x1F9E9;</text>
+    <text x="60" y="50" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">5 Frameworks</text>
+    <text x="60" y="65" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">SCOPE, BUILD, DRIVE+</text>
+  </g>
+  <g transform="translate(230,270)">
+    <rect width="120" height="80" rx="12" fill="#151823" fill-opacity="0.7" stroke="#2a2e42"/>
+    <text x="60" y="32" text-anchor="middle" font-size="22">&#x26A1;</text>
+    <text x="60" y="50" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">60+ Drills</text>
+    <text x="60" y="65" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Phrase, recall, swap</text>
+  </g>
+  <g transform="translate(365,270)">
+    <rect width="120" height="80" rx="12" fill="#151823" fill-opacity="0.7" stroke="#2a2e42"/>
+    <text x="60" y="32" text-anchor="middle" font-size="22">&#x1F3A4;</text>
+    <text x="60" y="50" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">Timed Mocks</text>
+    <text x="60" y="65" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Product, strategy, behavioral</text>
+  </g>
+  <g transform="translate(500,270)">
+    <rect width="120" height="80" rx="12" fill="#151823" fill-opacity="0.7" stroke="#2a2e42"/>
+    <text x="60" y="32" text-anchor="middle" font-size="22">&#x1F4CA;</text>
+    <text x="60" y="50" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="11" font-weight="700" fill="#e8e6ef">XP &amp; Levels</text>
+    <text x="60" y="65" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="9" fill="#8b8a97">Streaks, radar, 9 levels</text>
+  </g>
+  <g transform="translate(585,270)">
+    <!-- Only showing 4 cards for space -->
+  </g>
+  <!-- CTA Button -->
+  <rect x="320" y="380" width="160" height="44" rx="12" fill="url(#btn)"/>
+  <text x="400" y="407" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="14" font-weight="800" fill="#fff">Start Training</text>
+  <!-- Footer -->
+  <text x="400" y="450" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="10" fill="#8b8a97">No account needed. Progress saves in your browser.</text>
+</svg>
